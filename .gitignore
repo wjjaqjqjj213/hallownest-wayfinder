@@ -1,0 +1,15 @@
+bin/
+obj/
+HollowKnightManaged/
+~ModLibrary/
+TestResults/
+.vs/
+.idea/
+*.user
+*.suo
+*.pdb
+*.dll
+*.zip
+asset-sources/
+Thumbs.db
+.DS_Store

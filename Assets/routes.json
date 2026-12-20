@@ -1,0 +1,5794 @@
+[
+  {
+    "Id": "completion_112",
+    "Name": "Rota 112%",
+    "EnglishName": "112% Route",
+    "Steps": [
+      {
+        "Id": "fury",
+        "Icon": "Fury_of_the_Fallen.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_6",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Tutorial_01"
+      },
+      {
+        "Id": "dirtmouth",
+        "Icon": "Elderbug.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "Scene": "Town",
+          "GrubCountInScene": 1
+        },
+        "Navigation": [
+          {
+            "Scene": "Tutorial_01",
+            "ArrivalRadius": 2.5,
+            "TargetObjectName": "right1"
+          }
+        ]
+      },
+      {
+        "Id": "crossroads",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "Scene": "Crossroads_01",
+          "GrubCountInScene": 1
+        },
+        "Navigation": [
+          {
+            "Scene": "Town",
+            "ArrivalRadius": 2.5,
+            "TargetObjectName": "bot1"
+          }
+        ]
+      },
+      {
+        "Id": "crossroads_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 225.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapCrossroads",
+          "GrubCountInScene": 1
+        },
+        "Navigation": [
+          {
+            "Scene": "Crossroads_01",
+            "ArrivalRadius": 2.5,
+            "TargetObjectName": "left1"
+          },
+          {
+            "Scene": "Crossroads_07",
+            "ArrivalRadius": 2.5,
+            "TargetObjectName": "bot1"
+          }
+        ],
+        "TargetScene": "Crossroads_33"
+      },
+      {
+        "Id": "grub_1",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Crossroads_35",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "crossroads_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerBool": "openedCrossroads",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_47"
+      },
+      {
+        "Id": "grub_2",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Crossroads_03",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_3",
+        "Icon": "grub.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "GrubScene": "Crossroads_48",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_4",
+        "Icon": "grub.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "GrubScene": "Crossroads_31",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "gruz_mother",
+        "Icon": "gruz_mother.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedBigFly",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_04"
+      },
+      {
+        "Id": "sly",
+        "Icon": "Sly_Basement.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "slyRescued",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Room_shop"
+      },
+      {
+        "Id": "false_knight",
+        "Icon": "False_Knight.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "killedFalseKnight",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_10"
+      },
+      {
+        "Id": "vengeful_spirit",
+        "Icon": "Vengeful_Spirit_Icon.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasSpell",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_ShamanTemple"
+      },
+      {
+        "Id": "soul_catcher",
+        "Icon": "Soul_Catcher.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_20",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSpell"
+            }
+          ]
+        ],
+        "TargetScene": "Crossroads_ShamanTemple"
+      },
+      {
+        "Id": "greenpath",
+        "Icon": "Elder_Baldur.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "Scene": "Fungus1_01",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_5",
+        "Icon": "grub.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "GrubScene": "Fungus1_06",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "greenpath_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapGreenpath",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_06"
+      },
+      {
+        "Id": "hunters_journal",
+        "Icon": "Hunter.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "PlayerBool": "hasJournal",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_08"
+      },
+      {
+        "Id": "grub_6",
+        "Icon": "grub.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "GrubScene": "Fungus1_07",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "greenpath_bench",
+        "Icon": "bench.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "atBench",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "zote",
+        "Icon": "Vengefly_King_Zote.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "zoteRescuedBuzzer",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_20_v02"
+      },
+      {
+        "Id": "grub_7",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Fungus1_21",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "greenpath_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedGreenpath",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_16_alt"
+      },
+      {
+        "Id": "wanderers_journal",
+        "Icon": "Wanderers_Journal.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "trinket1",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_22"
+      },
+      {
+        "Id": "hornet",
+        "Icon": "Hornet.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasDash",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_04"
+      },
+      {
+        "Id": "c03_dirtmouth",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "Scene": "Town",
+          "GrubCountInScene": 1
+        },
+        "TransportScene": "Fungus1_16_alt",
+        "TransportInstruction": "Use o Último Besouro para viajar até Dirtmouth"
+      },
+      {
+        "Id": "c03_compass",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 90.0,
+        "SkippableInRoute": true,
+        "Completion": {
+          "PlayerBool": "gotCharm_2",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Room_mapper"
+      },
+      {
+        "Id": "c03_grub6",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Crossroads_05",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c03_wastes",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "visitedFungus",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDash"
+            }
+          ]
+        ],
+        "TargetScene": "Fungus2_06"
+      },
+      {
+        "Id": "c03_ogres",
+        "Icon": "Shrumal_Warrior.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "notchShroomOgres",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDash"
+            }
+          ]
+        ],
+        "TargetScene": "Fungus2_05"
+      },
+      {
+        "Id": "c03_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 225.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapFungalWastes",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c03_claw",
+        "Icon": "Mantis_Claw.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasWalljump",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c04_grub7",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Fungus2_18",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_queen_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "openedFungalWastes",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_lantern",
+        "Icon": "Lumafly_Lantern.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasLantern",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_grub8",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Fungus2_20",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_spore",
+        "Icon": "Spore_Shroom.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_17",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_deepnest_grub",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Deepnest_03",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_deepnest_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 225.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapDeepnest",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_city",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "visitedRuins",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasWalljump"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c04_nail1",
+        "Icon": "Sharpened_Nail.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "Completion": {
+          "PlayerInt": "nailSmithUpgrades",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_lemm",
+        "Icon": "Wanderers_Journal.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "metRelicDealer",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_grub10",
+        "Icon": "grub.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "GrubScene": "Ruins1_05",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_city_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapCity",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_spell_twister",
+        "Icon": "Spell_Twister.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_33",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_soul_master",
+        "Icon": "Soul_Master.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "quakeLevel",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c04_grub11",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Ruins1_32",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_storerooms",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRuins1",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_salubra",
+        "Icon": "Salubra.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "salubraNotch1",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_peak",
+        "Icon": "Elder_Baldur.png",
+        "Completion": {
+          "PlayerBool": "visitedMines",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c05_grub12",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Mines_03",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_peak_map",
+        "Icon": "Cornifer.png",
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapMines",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_shop_key",
+        "Icon": "Shopkeepers_Key.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "PlayerBool": "hasSlykey",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_heart",
+        "Icon": "Crystal_Heart.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasSuperDash",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedMines"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c05_grubs",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "grubsCollected",
+          "Minimum": 18,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_dark",
+        "Icon": "Descending_Dark.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "quakeLevel",
+          "Minimum": 2,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c06_dream_nail",
+        "Icon": "Dream_Nail.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "hasDreamNail",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c06_dreamshield",
+        "Icon": "Dreamshield.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_38",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c06_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRestingGrounds",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c07_elegant",
+        "Icon": "Elegant_Key.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "AnyPlayerBools": [
+            "hasWhiteKey",
+            "usedWhiteKey"
+          ],
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c07_shade_soul",
+        "Icon": "Vengeful_Spirit_Icon.png",
+        "Completion": {
+          "PlayerInt": "fireballLevel",
+          "Minimum": 2,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasWhiteKey"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "usedWhiteKey"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c07_waterways",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedWaterwaysManhole",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c08_grub17",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Waterways_04",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c08_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 315.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapWaterways",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c08_dung",
+        "Icon": "Dung_Defender.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedDungDefender",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c08_isma",
+        "Icon": "Ismas_Tear.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasAcidArmour",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedDungDefender"
+            },
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c09_grub18",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Waterways_13",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c09_ore1",
+        "Icon": "Pale_Ore.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerInt": "ore",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c09_grub19",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Abyss_17",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c09_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 180.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapAbyss",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c09_broken",
+        "Icon": "Broken_Vessel.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedInfectedKnight",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c09_wings",
+        "Icon": "Monarch_Wings.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerBool": "hasDoubleJump",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedInfectedKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c09_lost_kin",
+        "Icon": "Lost_Kin.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "infectedKnightDreamDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedInfectedKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c09_hidden_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedHiddenStation",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_ritual",
+        "Icon": "Grimm_flame_pin.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "nightmareLanternLit",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c10_cliffs_map",
+        "Icon": "Cornifer.png",
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapCliffs",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_joni",
+        "Icon": "Jonis_Blessing.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_27",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_cyclone",
+        "Icon": "Cyclone_Slash.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasCyclone",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_gorb",
+        "Icon": "Gorb.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerInt": "aladarSlugDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_stag_nest",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "openedStagNest",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c11_grimmchild",
+        "Icon": "Grimmchild.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_40",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c11_failed",
+        "Icon": "Failed_Champion.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "falseKnightDreamDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c11_xero",
+        "Icon": "Xero.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "xeroDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c11_dreamgate",
+        "Icon": "Dreamgate.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasDreamGate",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c12_deep_focus",
+        "Icon": "Deep_Focus.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_34",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c12_guardians",
+        "Icon": "Crystal_Guardian.png",
+        "Completion": {
+          "PlayerBool": "defeatedMegaBeamMiner2",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c12_ore",
+        "Icon": "Pale_Ore.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerInt": "ore",
+          "Minimum": 3,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_sheo",
+        "Icon": "Great_Slash.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasUpwardSlash",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_thorns",
+        "Icon": "Thorns_of_Agony.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_12",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_grubs",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "grubsCollected",
+          "Minimum": 27,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_wraiths",
+        "Icon": "Howling_Wraiths.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "screamLevel",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_noeyes",
+        "Icon": "No_Eyes.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "noEyesDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c14_souleater",
+        "Icon": "Soul_Eater.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_21",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c15_kings_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedRuins2",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c15_edge_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 180.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapOutskirts",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c15_hornet2",
+        "Icon": "Hornet.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hornetOutskirtsDefeated",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c15_brand",
+        "Icon": "Kings_Brand.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasKingsBrand",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c16_abyss",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "visitedAbyss",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasKingsBrand"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c16_shriek",
+        "Icon": "Abyss_Shriek.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "screamLevel",
+          "Minimum": 2,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasKingsBrand"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c16_cloak",
+        "Icon": "Shade_Cloak.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasShadowDash",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasKingsBrand"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c17_grimm",
+        "Icon": "Grimm.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedGrimm",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotCharm_40"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c17_nail",
+        "Icon": "Coiled_Nail.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "nailSmithUpgrades",
+          "Minimum": 3,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_fluke",
+        "Icon": "Flukemarm.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerBool": "killedFlukeMother",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_dashmaster",
+        "Icon": "Dashmaster.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_31",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_bretta",
+        "Icon": "Bretta.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "brettaRescued",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_lords",
+        "Icon": "Mantis_Lords.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "defeatedMantisLords",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_pride",
+        "Icon": "Mark_of_Pride.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_13",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c18_mawlek",
+        "Icon": "Brooding_Mawlek.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedMawlek",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c18_notch",
+        "Icon": "Charm_Notch.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "notchFogCanyon",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c18_fragile",
+        "Icon": "Fragile_Strength.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_25",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c18_hu",
+        "Icon": "Elder_Hu.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "elderHuDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c18_fog_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapFogCanyon",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c18_uumuu",
+        "Icon": "Uumuu.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedMegaJellyfish",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c18_monomon",
+        "Icon": "Monomon.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "monomonDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedMegaJellyfish"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c19_gardens_map",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "mapRoyalGardens",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c19_love_key",
+        "Icon": "Love_Key.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "hasLoveKey",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c19_marmu",
+        "Icon": "Marmu.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "mumCaterpillarDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c19_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRoyalGardens",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c19_traitor",
+        "Icon": "Traitor_Lord.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedTraitorLord",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c19_queen",
+        "Icon": "Kingsoul_Left.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotQueenFragment",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedTraitorLord"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c20_herrah",
+        "Icon": "Herrah.png",
+        "Completion": {
+          "PlayerBool": "hegemolDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c20_weaver",
+        "Icon": "Weaversong.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_39",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c20_galien",
+        "Icon": "Galien.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "galienDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c20_pass",
+        "Icon": "Tram_Pass.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasTramPass",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c20_zote",
+        "Icon": "Vengefly_King_Zote.png",
+        "ArrowDegrees": 180.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "zoteRescuedDeepnest",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c20_nosk",
+        "Icon": "Nosk.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedMimicSpider",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c20_sharp",
+        "Icon": "Sharp_Shadow.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_16",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c21_hive",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "visitedHive",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasTramPass"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c21_knight",
+        "Icon": "Hive_Knight.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedHiveKnight",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c21_hiveblood",
+        "Icon": "Hiveblood.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_29",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedHiveKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c22_markoth",
+        "Icon": "Markoth.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "markothDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c22_dashslash",
+        "Icon": "Dash_Slash.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasDashSlash",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c22_quickslash",
+        "Icon": "Quick_Slash.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_32",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c23_collector",
+        "Icon": "The_Collector.png",
+        "Completion": {
+          "PlayerBool": "collectorDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLoveKey"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "openedLoveDoor"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c23_grubs",
+        "Icon": "grub.png",
+        "Completion": {
+          "PlayerInt": "grubsCollected",
+          "Minimum": 44,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c23_final_grub",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Ruins2_03",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c23_watchers",
+        "Icon": "Watcher_Knight.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedBlackKnight",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c23_lurien",
+        "Icon": "Lurien.png",
+        "Completion": {
+          "PlayerBool": "lurienDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedBlackKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c24_white_defender",
+        "Icon": "White_Defender.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedWhiteDefender",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedDungDefender"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c24_colosseum",
+        "Icon": "Trial_of_the_Fool.png",
+        "Completion": {
+          "PlayerBool": "colosseumGoldCompleted",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c25_zote",
+        "Icon": "Zote.png",
+        "ArrowDegrees": 180.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "PlayerBool": "killedGreyPrince",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c25_grubfather",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_35",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerInt": "grubsCollected",
+              "Minimum": 46
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c25_sly",
+        "Icon": "Sly_Basement.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_26",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c25_sprintmaster",
+        "Icon": "Sprintmaster.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_37",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSlykey"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "gaveSlykey"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c25_awoken",
+        "Icon": "Awoken_Dream_Nail.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "dreamReward9",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c26_flower",
+        "Icon": "Delicate_Flower.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "xunRewardGiven",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c27_palace",
+        "Icon": "Pale_King.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "visitedWhitePalace",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "dreamNailUpgraded"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c27_kingsoul",
+        "Icon": "Kingsoul.png",
+        "Completion": {
+          "PlayerBool": "gotKingFragment",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedWhitePalace"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c28_lifeblood",
+        "Icon": "Lifeblood_Core.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_9",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c28_void",
+        "Icon": "Void_Heart.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotShadeCharm",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotCharm_36"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "gotQueenFragment"
+            },
+            {
+              "PlayerBool": "gotKingFragment"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c29_pure_nail",
+        "Icon": "Pure_Nail.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "nailSmithUpgrades",
+          "Minimum": 4,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerInt": "nailSmithUpgrades",
+              "Minimum": 3
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c29_unbreakable",
+        "Icon": "Unbreakable_Strength.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "AllPlayerBools": [
+            "fragileHealth_unbreakable",
+            "fragileGreed_unbreakable",
+            "fragileStrength_unbreakable"
+          ],
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c29_grimm_end",
+        "Icon": "Nightmare_Heart.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "AnyPlayerBools": [
+            "defeatedNightmareGrimm",
+            "destroyedNightmareLantern"
+          ],
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotCharm_40"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c30_godhome",
+        "Icon": "Godtuner_Lit.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasGodfinder",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c30_pantheons",
+        "Icon": "Pure_Vessel.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PantheonCount": 4,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasGodfinder"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "speedrun_5h",
+    "Name": "Speedrun 5h • Sem glitches",
+    "EnglishName": "5h Speedrun • Glitchless",
+    "Steps": [
+      {
+        "Id": "sr01_fury",
+        "Icon": "Fury_of_the_Fallen.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_6",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Tutorial_01"
+      },
+      {
+        "Id": "sr01_geo",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerInt": "geo",
+          "Minimum": 50,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr01_stag",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerBool": "openedCrossroads",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_47"
+      },
+      {
+        "Id": "sr01_false_knight",
+        "Icon": "False_Knight.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "killedFalseKnight",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_10"
+      },
+      {
+        "Id": "sr01_spell",
+        "Icon": "Vengeful_Spirit_Icon.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasSpell",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_ShamanTemple"
+      },
+      {
+        "Id": "sr01_soul_catcher",
+        "Icon": "Soul_Catcher.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_20",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_ShamanTemple"
+      },
+      {
+        "Id": "sr02_vengefly",
+        "Icon": "Vengefly_King_Zote.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "zoteRescuedBuzzer",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_20_v02"
+      },
+      {
+        "Id": "sr02_journal",
+        "Icon": "Wanderers_Journal.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "trinket1",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_22"
+      },
+      {
+        "Id": "sr02_bench",
+        "Icon": "bench.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "BenchScene": "Fungus1_16_alt",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_16_alt"
+      },
+      {
+        "Id": "sr02_hornet",
+        "Icon": "Hornet.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasDash",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_04"
+      },
+      {
+        "Id": "sr03_queen_bench",
+        "Icon": "bench.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "BenchScene": "Fungus2_02",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr03_seal",
+        "Icon": "Hallownest_Seal.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerIntSum": [
+            "trinket2",
+            "soldTrinket2"
+          ],
+          "PlayerIntSumMinimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr03_claw",
+        "Icon": "Mantis_Claw.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasWalljump",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr03_city",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "visitedRuins",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_nail",
+        "Icon": "Sharpened_Nail.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "nailSmithUpgrades",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_seal",
+        "Icon": "Hallownest_Seal.png",
+        "Completion": {
+          "PlayerIntSum": [
+            "trinket2",
+            "soldTrinket2"
+          ],
+          "PlayerIntSumMinimum": 2,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_bench",
+        "Icon": "bench.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "tollBenchCity",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_twister",
+        "Icon": "Spell_Twister.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_33",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_master",
+        "Icon": "Soul_Master.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "quakeLevel",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_sell",
+        "Icon": "Wanderers_Journal.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "metRelicDealer",
+          "NoRelics": true,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_key",
+        "Icon": "Elegant_Key.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "simpleKeys",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr04_stag",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRuins1",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr05_gruz",
+        "Icon": "gruz_mother.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedBigFly",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_04"
+      },
+      {
+        "Id": "sr05_sly",
+        "Icon": "Sly_Basement.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "slyRescued",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Room_shop"
+      },
+      {
+        "Id": "sr05_steady",
+        "Icon": "Salubra.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_14",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr05_shaman",
+        "Icon": "Salubra.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_19",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr05_notch",
+        "Icon": "Salubra.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "charmSlots",
+          "Minimum": 4,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr05_lantern",
+        "Icon": "Lumafly_Lantern.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasLantern",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr05_peak",
+        "Icon": "Crystal_Heart.png",
+        "Completion": {
+          "PlayerBool": "visitedMines",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr06_heart",
+        "Icon": "Crystal_Heart.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasSuperDash",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr06_dark",
+        "Icon": "Descending_Dark.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "quakeLevel",
+          "Minimum": 2,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr06_dream",
+        "Icon": "Dream_Nail.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "hasDreamNail",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr06_stag",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRestingGrounds",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr07_waterways",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedWaterwaysManhole",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr07_dung",
+        "Icon": "Dung_Defender.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedDungDefender",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr07_isma",
+        "Icon": "Ismas_Tear.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasAcidArmour",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr07_skip",
+        "Icon": "Monarch_Wings.png",
+        "SkippableInRoute": true,
+        "NotRequiredFor112": true,
+        "Completion": {
+          "VisitedScene": "Ruins2_03",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr07_watchers",
+        "Icon": "Watcher_Knight.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedBlackKnight",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr07_lurien",
+        "Icon": "Lurien.png",
+        "Completion": {
+          "PlayerBool": "lurienDefeated",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr07_kings",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedRuins2",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr08_archives",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "VisitedScene": "Fungus3_archive",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr08_uumuu",
+        "Icon": "Uumuu.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedMegaJellyfish",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr08_monomon",
+        "Icon": "Monomon.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "monomonDefeated",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr08_gardens",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "visitedRoyalGardens",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr09_bench",
+        "Icon": "bench.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "tollBenchQueensGardens",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr09_herrah",
+        "Icon": "Herrah.png",
+        "Completion": {
+          "PlayerBool": "hegemolDefeated",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr09_stag",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedDeepnest",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr10_egg",
+        "Icon": "Dream_Nail.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedBlackEggDoor",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "sr10_hollow_knight",
+        "Icon": "Hollow_Knight.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedHollowKnight",
+          "GrubCountInScene": 1
+        }
+      }
+    ]
+  },
+  {
+    "Id": "grubs_46",
+    "Name": "Larvas 46/46",
+    "EnglishName": "Grubs 46/46",
+    "Steps": [
+      {
+        "Id": "grub_crossroads_acid",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Crossroads_35",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_center",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Crossroads_05",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_stag",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Crossroads_03",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_spike",
+        "Icon": "grub.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "GrubScene": "Crossroads_31",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_guarded",
+        "Icon": "grub.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "GrubScene": "Crossroads_48",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_cornifer",
+        "Icon": "grub.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "GrubScene": "Fungus1_06",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_journal",
+        "Icon": "grub.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "GrubScene": "Fungus1_07",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_mmc",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Fungus1_13",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_stag",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Fungus1_21",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_cliffs",
+        "Icon": "grub.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "GrubScene": "Fungus1_28",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_fungal_bouncy",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Fungus2_18",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_fungal_spore",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Fungus2_20",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_deepnest_spike",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Deepnest_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_city_left",
+        "Icon": "grub.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "GrubScene": "Ruins1_05",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_soul_sanctum",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Ruins1_32",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_city_guarded",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Ruins_House_01",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_peak_spike",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Mines_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_chest",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Mines_04",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_mimic",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Mines_16",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_crushers",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Mines_19",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_crown",
+        "Icon": "grub.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "GrubScene": "Mines_24",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_heart",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Mines_31",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_mound",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Mines_35",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_resting",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "RestingGrounds_10",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_waterways_main",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Waterways_04",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "openedWaterwaysManhole"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_isma",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Waterways_13",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "openedWaterwaysManhole"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_waterways_tram",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Waterways_14",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "openedWaterwaysManhole"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_basin_dive",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Abyss_17",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasDoubleJump"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_basin_wings",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Abyss_19",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasDoubleJump"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_dark_deepnest",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Deepnest_39",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_deepnest_mimic",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Deepnest_36",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_deepnest_nosk",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Deepnest_31",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_beasts_den",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Deepnest_Spider_Town",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_kingdom_camp",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Deepnest_East_11",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_kingdom_oro",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Deepnest_East_14",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_kings_station",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Ruins2_07",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_gardens_stag",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Fungus3_10",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_gardens_top",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Fungus3_22",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_gardens_marmu",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Fungus3_48",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_fog",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Fungus3_47",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_hive_external",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Hive_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasTramPass"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_hive_internal",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Hive_04",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasTramPass"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_collector",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Ruins2_11",
+          "GrubCountInScene": 3
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_watcher",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Ruins2_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "save_completion",
+    "Name": "Completar save",
+    "EnglishName": "Save Completion",
+    "Steps": [
+      {
+        "Id": "fury",
+        "Icon": "Fury_of_the_Fallen.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_6",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Tutorial_01"
+      },
+      {
+        "Id": "crossroads_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerBool": "openedCrossroads",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_47"
+      },
+      {
+        "Id": "gruz_mother",
+        "Icon": "gruz_mother.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedBigFly",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_04"
+      },
+      {
+        "Id": "sly",
+        "Icon": "Sly_Basement.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "slyRescued",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Room_shop"
+      },
+      {
+        "Id": "false_knight",
+        "Icon": "False_Knight.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "killedFalseKnight",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_10"
+      },
+      {
+        "Id": "vengeful_spirit",
+        "Icon": "Vengeful_Spirit_Icon.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasSpell",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Crossroads_ShamanTemple"
+      },
+      {
+        "Id": "soul_catcher",
+        "Icon": "Soul_Catcher.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_20",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSpell"
+            }
+          ]
+        ],
+        "TargetScene": "Crossroads_ShamanTemple"
+      },
+      {
+        "Id": "hunters_journal",
+        "Icon": "Hunter.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "PlayerBool": "hasJournal",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_08"
+      },
+      {
+        "Id": "zote",
+        "Icon": "Vengefly_King_Zote.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "zoteRescuedBuzzer",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_20_v02"
+      },
+      {
+        "Id": "greenpath_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedGreenpath",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_16_alt"
+      },
+      {
+        "Id": "hornet",
+        "Icon": "Hornet.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasDash",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Fungus1_04"
+      },
+      {
+        "Id": "c03_compass",
+        "Icon": "Cornifer.png",
+        "ArrowDegrees": 90.0,
+        "SkippableInRoute": true,
+        "Completion": {
+          "PlayerBool": "gotCharm_2",
+          "GrubCountInScene": 1
+        },
+        "TargetScene": "Room_mapper"
+      },
+      {
+        "Id": "c03_wastes",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "visitedFungus",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDash"
+            }
+          ]
+        ],
+        "TargetScene": "Fungus2_06"
+      },
+      {
+        "Id": "c03_ogres",
+        "Icon": "Shrumal_Warrior.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "notchShroomOgres",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDash"
+            }
+          ]
+        ],
+        "TargetScene": "Fungus2_05"
+      },
+      {
+        "Id": "c03_claw",
+        "Icon": "Mantis_Claw.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasWalljump",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c04_queen_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "openedFungalWastes",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_lantern",
+        "Icon": "Lumafly_Lantern.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasLantern",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_spore",
+        "Icon": "Spore_Shroom.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_17",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_city",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "visitedRuins",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasWalljump"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c04_nail1",
+        "Icon": "Sharpened_Nail.png",
+        "ArrowDegrees": 270.0,
+        "SkippableInRoute": true,
+        "Completion": {
+          "PlayerInt": "nailSmithUpgrades",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_lemm",
+        "Icon": "Wanderers_Journal.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "metRelicDealer",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_spell_twister",
+        "Icon": "Spell_Twister.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_33",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c04_soul_master",
+        "Icon": "Soul_Master.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "quakeLevel",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c04_storerooms",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRuins1",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_salubra",
+        "Icon": "Salubra.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "salubraNotch1",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_peak",
+        "Icon": "Elder_Baldur.png",
+        "Completion": {
+          "PlayerBool": "visitedMines",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c05_shop_key",
+        "Icon": "Shopkeepers_Key.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "PlayerBool": "hasSlykey",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c05_heart",
+        "Icon": "Crystal_Heart.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasSuperDash",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedMines"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c05_dark",
+        "Icon": "Descending_Dark.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "quakeLevel",
+          "Minimum": 2,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c06_dream_nail",
+        "Icon": "Dream_Nail.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "hasDreamNail",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c06_dreamshield",
+        "Icon": "Dreamshield.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_38",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c06_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRestingGrounds",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c07_elegant",
+        "Icon": "Elegant_Key.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "AnyPlayerBools": [
+            "hasWhiteKey",
+            "usedWhiteKey"
+          ],
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c07_shade_soul",
+        "Icon": "Vengeful_Spirit_Icon.png",
+        "Completion": {
+          "PlayerInt": "fireballLevel",
+          "Minimum": 2,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasWhiteKey"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "usedWhiteKey"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c07_waterways",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedWaterwaysManhole",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c08_dung",
+        "Icon": "Dung_Defender.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedDungDefender",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c08_isma",
+        "Icon": "Ismas_Tear.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasAcidArmour",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedDungDefender"
+            },
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c09_broken",
+        "Icon": "Broken_Vessel.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedInfectedKnight",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c09_wings",
+        "Icon": "Monarch_Wings.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerBool": "hasDoubleJump",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedInfectedKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c09_lost_kin",
+        "Icon": "Lost_Kin.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "infectedKnightDreamDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedInfectedKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c09_hidden_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedHiddenStation",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_ritual",
+        "Icon": "Grimm_flame_pin.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "nightmareLanternLit",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c10_joni",
+        "Icon": "Jonis_Blessing.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_27",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_cyclone",
+        "Icon": "Cyclone_Slash.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasCyclone",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_gorb",
+        "Icon": "Gorb.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerInt": "aladarSlugDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c10_stag_nest",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "openedStagNest",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c11_grimmchild",
+        "Icon": "Grimmchild.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_40",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c11_failed",
+        "Icon": "Failed_Champion.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "PlayerBool": "falseKnightDreamDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c11_xero",
+        "Icon": "Xero.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "xeroDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c11_dreamgate",
+        "Icon": "Dreamgate.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasDreamGate",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c12_deep_focus",
+        "Icon": "Deep_Focus.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_34",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c12_guardians",
+        "Icon": "Crystal_Guardian.png",
+        "Completion": {
+          "PlayerBool": "defeatedMegaBeamMiner2",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_sheo",
+        "Icon": "Great_Slash.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasUpwardSlash",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_thorns",
+        "Icon": "Thorns_of_Agony.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_12",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_wraiths",
+        "Icon": "Howling_Wraiths.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "screamLevel",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c13_noeyes",
+        "Icon": "No_Eyes.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "noEyesDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c14_souleater",
+        "Icon": "Soul_Eater.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_21",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c15_kings_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "openedRuins2",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c15_hornet2",
+        "Icon": "Hornet.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hornetOutskirtsDefeated",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c15_brand",
+        "Icon": "Kings_Brand.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasKingsBrand",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c16_abyss",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "visitedAbyss",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasKingsBrand"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c16_shriek",
+        "Icon": "Abyss_Shriek.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "screamLevel",
+          "Minimum": 2,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasKingsBrand"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c16_cloak",
+        "Icon": "Shade_Cloak.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasShadowDash",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasKingsBrand"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c17_grimm",
+        "Icon": "Grimm.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedGrimm",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotCharm_40"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c17_nail",
+        "Icon": "Coiled_Nail.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "nailSmithUpgrades",
+          "Minimum": 3,
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_fluke",
+        "Icon": "Flukemarm.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "PlayerBool": "killedFlukeMother",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_dashmaster",
+        "Icon": "Dashmaster.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_31",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_lords",
+        "Icon": "Mantis_Lords.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "defeatedMantisLords",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c17_pride",
+        "Icon": "Mark_of_Pride.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_13",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c18_mawlek",
+        "Icon": "Brooding_Mawlek.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedMawlek",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c18_notch",
+        "Icon": "Charm_Notch.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "notchFogCanyon",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c18_fragile",
+        "Icon": "Fragile_Strength.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_25",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c18_hu",
+        "Icon": "Elder_Hu.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "elderHuDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c18_uumuu",
+        "Icon": "Uumuu.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedMegaJellyfish",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c18_monomon",
+        "Icon": "Monomon.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "monomonDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedMegaJellyfish"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c19_love_key",
+        "Icon": "Love_Key.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "hasLoveKey",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c19_marmu",
+        "Icon": "Marmu.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "mumCaterpillarDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c19_station",
+        "Icon": "LastStag.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "openedRoyalGardens",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c19_traitor",
+        "Icon": "Traitor_Lord.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedTraitorLord",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c19_queen",
+        "Icon": "Kingsoul_Left.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotQueenFragment",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedTraitorLord"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c20_herrah",
+        "Icon": "Herrah.png",
+        "Completion": {
+          "PlayerBool": "hegemolDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c20_weaver",
+        "Icon": "Weaversong.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_39",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c20_galien",
+        "Icon": "Galien.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "galienDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c20_pass",
+        "Icon": "Tram_Pass.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasTramPass",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c20_nosk",
+        "Icon": "Nosk.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "killedMimicSpider",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c20_sharp",
+        "Icon": "Sharp_Shadow.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_16",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c21_hive",
+        "Icon": "crawlid.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "visitedHive",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasTramPass"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c21_knight",
+        "Icon": "Hive_Knight.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedHiveKnight",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c21_hiveblood",
+        "Icon": "Hiveblood.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_29",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "killedHiveKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c22_markoth",
+        "Icon": "Markoth.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerInt": "markothDefeated",
+          "Minimum": 1,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c22_dashslash",
+        "Icon": "Dash_Slash.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "hasDashSlash",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c22_quickslash",
+        "Icon": "Quick_Slash.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_32",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c23_collector",
+        "Icon": "The_Collector.png",
+        "Completion": {
+          "PlayerBool": "collectorDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLoveKey"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "openedLoveDoor"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c23_watchers",
+        "Icon": "Watcher_Knight.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "killedBlackKnight",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c23_lurien",
+        "Icon": "Lurien.png",
+        "Completion": {
+          "PlayerBool": "lurienDefeated",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedBlackKnight"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c24_white_defender",
+        "Icon": "White_Defender.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "killedWhiteDefender",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "killedDungDefender"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c24_colosseum",
+        "Icon": "Trial_of_the_Fool.png",
+        "Completion": {
+          "PlayerBool": "colosseumGoldCompleted",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_acid",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Crossroads_35",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_center",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Crossroads_05",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_stag",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Crossroads_03",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_spike",
+        "Icon": "grub.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "GrubScene": "Crossroads_31",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_crossroads_guarded",
+        "Icon": "grub.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "GrubScene": "Crossroads_48",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_cornifer",
+        "Icon": "grub.png",
+        "ArrowDegrees": 135.0,
+        "Completion": {
+          "GrubScene": "Fungus1_06",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_journal",
+        "Icon": "grub.png",
+        "ArrowDegrees": 225.0,
+        "Completion": {
+          "GrubScene": "Fungus1_07",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_mmc",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Fungus1_13",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_greenpath_stag",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Fungus1_21",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_cliffs",
+        "Icon": "grub.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "GrubScene": "Fungus1_28",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_fungal_bouncy",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Fungus2_18",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_fungal_spore",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Fungus2_20",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_deepnest_spike",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Deepnest_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_city_left",
+        "Icon": "grub.png",
+        "ArrowDegrees": 45.0,
+        "Completion": {
+          "GrubScene": "Ruins1_05",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_soul_sanctum",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Ruins1_32",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_city_guarded",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Ruins_House_01",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_peak_spike",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Mines_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_chest",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Mines_04",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_mimic",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Mines_16",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_crushers",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Mines_19",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_crown",
+        "Icon": "grub.png",
+        "ArrowDegrees": 315.0,
+        "Completion": {
+          "GrubScene": "Mines_24",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_peak_heart",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Mines_31",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_mound",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Mines_35",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerInt": "quakeLevel",
+              "Minimum": 1
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_resting",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "RestingGrounds_10",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "grub_waterways_main",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Waterways_04",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "openedWaterwaysManhole"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_isma",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Waterways_13",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "openedWaterwaysManhole"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_waterways_tram",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Waterways_14",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "openedWaterwaysManhole"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_basin_dive",
+        "Icon": "grub.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "GrubScene": "Abyss_17",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasDoubleJump"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_basin_wings",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Abyss_19",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSuperDash"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasDoubleJump"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_dark_deepnest",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Deepnest_39",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_deepnest_mimic",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Deepnest_36",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_deepnest_nosk",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Deepnest_31",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_beasts_den",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Deepnest_Spider_Town",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_kingdom_camp",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Deepnest_East_11",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_kingdom_oro",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Deepnest_East_14",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasLantern"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "defeatedMantisLords"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_kings_station",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Ruins2_07",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_gardens_stag",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Fungus3_10",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_gardens_top",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Fungus3_22",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_gardens_marmu",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Fungus3_48",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_fog",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "GrubScene": "Fungus3_47",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasAcidArmour"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "hasShadowDash"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_hive_external",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Hive_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasTramPass"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_hive_internal",
+        "Icon": "grub.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "GrubScene": "Hive_04",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasTramPass"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_collector",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Ruins2_11",
+          "GrubCountInScene": 3
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "grub_watcher",
+        "Icon": "grub.png",
+        "Completion": {
+          "GrubScene": "Ruins2_03",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c25_grubfather",
+        "Icon": "grub.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_35",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerInt": "grubsCollected",
+              "Minimum": 46
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c25_sly",
+        "Icon": "Sly_Basement.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_26",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c25_sprintmaster",
+        "Icon": "Sprintmaster.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_37",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasSlykey"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "gaveSlykey"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c25_awoken",
+        "Icon": "Awoken_Dream_Nail.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "dreamReward9",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c26_flower",
+        "Icon": "Delicate_Flower.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "xunRewardGiven",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c27_palace",
+        "Icon": "Pale_King.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PlayerBool": "visitedWhitePalace",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "dreamNailUpgraded"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c27_kingsoul",
+        "Icon": "Kingsoul.png",
+        "Completion": {
+          "PlayerBool": "gotKingFragment",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedWhitePalace"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c28_lifeblood",
+        "Icon": "Lifeblood_Core.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotCharm_9",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c28_void",
+        "Icon": "Void_Heart.png",
+        "ArrowDegrees": 180.0,
+        "Completion": {
+          "PlayerBool": "gotShadeCharm",
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotCharm_36"
+            }
+          ],
+          [
+            {
+              "PlayerBool": "gotQueenFragment"
+            },
+            {
+              "PlayerBool": "gotKingFragment"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c29_pure_nail",
+        "Icon": "Pure_Nail.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerInt": "nailSmithUpgrades",
+          "Minimum": 4,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerInt": "nailSmithUpgrades",
+              "Minimum": 3
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c29_grimm_end",
+        "Icon": "Nightmare_Heart.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "AnyPlayerBools": [
+            "defeatedNightmareGrimm",
+            "destroyedNightmareLantern"
+          ],
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotCharm_40"
+            }
+          ]
+        ]
+      },
+      {
+        "Id": "c30_godhome",
+        "Icon": "Godtuner_Lit.png",
+        "ArrowDegrees": 270.0,
+        "Completion": {
+          "PlayerBool": "hasGodfinder",
+          "GrubCountInScene": 1
+        }
+      },
+      {
+        "Id": "c30_pantheons",
+        "Icon": "Pure_Vessel.png",
+        "ArrowDegrees": 90.0,
+        "Completion": {
+          "PantheonCount": 4,
+          "GrubCountInScene": 1
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasGodfinder"
+            }
+          ]
+        ]
+      }
+    ],
+    "IsSaveCompletion": true
+  },
+{
+    "Id": "story_guide",
+    "Name": "主线指引",
+    "EnglishName": "Story Guide",
+    "IsSaveCompletion": true,
+    "_design": "v3.4.4：六态判定优先级统一为 Completed>Superseded>Blocked>ReachableMismatch>Deprioritized>Available(与 _stateModel 逐字一致)。调度四步见 _scheduling：逐项独立评估→状态判定→Group 仅并列→Stage 仅排序,无 Stage 窗口过滤。killedFinalBoss 从 sg02–sg10 的 SupersededBy 移入 DeprioritizedBy(通关后重载存档回到黑卵长椅,状态保留战前,探索仍有价值,不宣告失去价值);仅 sg14_final_boss 保留 killedFinalBoss 为完成条件、sg05_city 保留 lurienDefeated 为 Superseded(具体证明已进城)。清理全部 v3.3 遗留 DesignNote/BlockHint 语义。",
+    "_stageRule": {
+      "definition": "currentStage = 所有未完成 required 步骤中的最小 Stage；计算时排除 Completed 与真正 Superseded 的 required 目标；Blocked 仍属未完成,纳入计算。",
+      "independent": "currentStage 不受 HUD 当前焦点、玩家物理位置或推荐目标反向影响；HUD 焦点只影响选中态,不改变 currentStage。",
+      "displayOnly": "Stage 仅用于排序与展示优先级,绝不作为可用性/可见性的过滤条件。v3.3 的 |Stage-currentStage|<=1 窗口过滤已删除。",
+      "noImplicitDependency": "可见性只由逐项状态判定决定；可选目标跨组自由探索,不因 op01 或任何前置可选目标未完成而被隐藏。"
+    },
+    "Steps": [
+      {
+        "Id": "sg01_crossroads",
+        "Icon": "bench.png",
+        "Kind": "required",
+        "Group": null,
+        "Stage": 0,
+        "NoSpoilerTitle": "继续探索遗忘十字路",
+        "NoSpoilerHint": "沿着道路前进，熟悉这片被遗忘的国度。",
+        "BlockHint": null,
+        "Completion": {
+          "VisitedScene": "Crossroads_01"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Crossroads_01",
+        "DesignNote": "required 骨架起点。新存档初始 Tutorial_01，未访问十字路时为当前目标；访问后 Completed。无硬前置、无可达性门槛。",
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "sg02_spell",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 0,
+        "NoSpoilerTitle": "寻找古老的力量",
+        "NoSpoilerHint": "十字路的尽头似乎留有先民的馈赠。",
+        "BlockHint": "前方或许需要某种力量；也可以先记下这条路，稍后再来。",
+        "Completion": {
+          "PlayerBool": "hasSpell"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Crossroads_ShamanTemple",
+        "DesignNote": "recommended。完成条件为真正拿到法术。SupersededBy=[]（无目标被判真正越过）；命中 DeprioritizedBy（killedFinalBoss、hasDash、visitedRuins、后续能力与梦者标记）→Deprioritized，当前不优先但仍有探索价值，进次级、不隐藏。",
+        "DeprioritizedBy": [
+          "hasDash",
+          "visitedRuins",
+          "hasSuperDash",
+          "hasDreamNail",
+          "monomonDefeated",
+          "hegemolDefeated",
+          "lurienDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg03_dash",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 1,
+        "NoSpoilerTitle": "深入绿色小径",
+        "NoSpoilerHint": "继续向下探索，寻找新的移动方式。",
+        "BlockHint": "前方道路需要一种快速穿越的能力。",
+        "Completion": {
+          "PlayerBool": "hasDash"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Fungus1_04",
+        "DesignNote": "recommended。完成条件为拿到冲刺。命中 DeprioritizedBy（蹬墙跳、visitedRuins、后续能力、梦者标记、killedFinalBoss）→Deprioritized，仍值得探索、不判不可用，进次级不进主推荐。SupersededBy=[]。",
+        "DeprioritizedBy": [
+          "hasWalljump",
+          "visitedRuins",
+          "hasSuperDash",
+          "hasDreamNail",
+          "monomonDefeated",
+          "hegemolDefeated",
+          "lurienDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg04_walljump",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 1,
+        "NoSpoilerTitle": "攀登真菌荒地",
+        "NoSpoilerHint": "高处的道路需要更好的攀爬技巧。",
+        "BlockHint": "更高的平台需要一种攀附墙壁的能力。",
+        "Completion": {
+          "PlayerBool": "hasWalljump"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Fungus2_15",
+        "DesignNote": "recommended。完成条件为拿到蹬墙跳。通过秘密路线进城命中 DeprioritizedBy→Deprioritized，仍值得探索；未拿蹬墙跳已进泪之城不构成阻塞。SupersededBy=[]。",
+        "DeprioritizedBy": [
+          "visitedRuins",
+          "hasSuperDash",
+          "hasDreamNail",
+          "monomonDefeated",
+          "hegemolDefeated",
+          "lurienDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg05_city",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 2,
+        "NoSpoilerTitle": "前往泪水之城",
+        "NoSpoilerHint": "向圣巢的中心前进，那里有灯火与雨声。",
+        "BlockHint": "通往城市的大门似乎需要某样凭证，或另一条隐秘通路。",
+        "Completion": {
+          "PlayerBool": "visitedRuins"
+        },
+        "SupersededBy": [
+          "lurienDefeated"
+        ],
+        "Reachability": [],
+        "TargetScene": "Ruins1_01",
+        "DesignNote": "recommended。SupersededBy=['lurienDefeated']：击败 Lurien 具体证明已抵达城市 Watchtower，属真正越过。命中 DeprioritizedBy（monomonDefeated/hegemolDefeated/killedFinalBoss）→Deprioritized，仍值得探索。不设 hasDreamNail 越过标记（梦钉可从水晶峰取得，不能证明进城）。",
+        "DeprioritizedBy": [
+          "monomonDefeated",
+          "hegemolDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg06_soul_master",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 2,
+        "NoSpoilerTitle": "探索灵魂圣所",
+        "NoSpoilerHint": "城中的学者们似乎掌握着某种古老技艺。",
+        "BlockHint": "这里的守卫并非必经；可以先记下，稍后再来。",
+        "Completion": {
+          "PlayerBool": "killedMageLord"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Ruins1_27",
+        "DesignNote": "recommended。非通关必需。killedMageLord 反射确认存在，置位时机需实机验证。SupersededBy=[]；命中 DeprioritizedBy（后续能力、梦者标记、killedFinalBoss）→Deprioritized，仍值得探索。",
+        "DeprioritizedBy": [
+          "hasSuperDash",
+          "hasDreamNail",
+          "monomonDefeated",
+          "hegemolDefeated",
+          "lurienDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg07_crystal_heart",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 2,
+        "NoSpoilerTitle": "探寻水晶峰",
+        "NoSpoilerHint": "山峰深处藏着一件能飞跃长距离的宝物。",
+        "BlockHint": "这里并非必经；拿到梦钉后可直接前往下一阶段。",
+        "Completion": {
+          "PlayerBool": "hasSuperDash"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Mines_31",
+        "DesignNote": "recommended。完成条件为拿到水晶之心。命中 DeprioritizedBy（已有梦钉、梦者标记、killedFinalBoss）→Deprioritized，仍值得探索，正常推进。SupersededBy=[]。",
+        "DeprioritizedBy": [
+          "hasDreamNail",
+          "monomonDefeated",
+          "hegemolDefeated",
+          "lurienDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg08_dream_nail",
+        "Icon": "bench.png",
+        "Kind": "required",
+        "Group": null,
+        "Stage": 3,
+        "NoSpoilerTitle": "前往安息之地",
+        "NoSpoilerHint": "墓园里似乎有人等候着你，那里藏着窥探梦境的器物。",
+        "BlockHint": "抵达安息之地有多条路径：水晶峰、泪水之城、十字路电车或秘密通路。",
+        "Completion": {
+          "PlayerBool": "hasDreamNail"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "RestingGrounds_07",
+        "DesignNote": "required 骨架。三梦者的真硬前置。4条获取路径，故不设 Availability 前置避免隐性阻塞。你的问题7:Available(机制可做) 与 Reachable(actual路径) 分离——此处 Reachable 留空表示导航图对4条路径均无法保证，仅给 BlockHint 提示多路径，不伪称'现在就能走过去'。",
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "sg09_broken_vessel",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 3,
+        "NoSpoilerTitle": "探查远古盆地",
+        "NoSpoilerHint": "盆地深处有强大的守卫拦路。",
+        "BlockHint": "守卫并非必经；获得二段跳或主线推进后降为 Deprioritized(仍值得探索,不判不可用)。",
+        "Completion": {
+          "PlayerBool": "killedInfectedKnight"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Abyss_18",
+        "DesignNote": "recommended。非通关必需；killedInfectedKnight 即 Broken Vessel。SupersededBy=[]；命中 DeprioritizedBy（hasDoubleJump、梦者标记、killedFinalBoss）→Deprioritized，仍值得探索。",
+        "DeprioritizedBy": [
+          "hasDoubleJump",
+          "monomonDefeated",
+          "hegemolDefeated",
+          "lurienDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg10_monarch_wings",
+        "Icon": "bench.png",
+        "Kind": "recommended",
+        "Group": null,
+        "Stage": 3,
+        "NoSpoilerTitle": "追寻新的移动能力",
+        "NoSpoilerHint": "守卫倒下后，某种能力正在等待你。",
+        "BlockHint": "击败远古盆地守卫可获得；主线推进后降为 Deprioritized(仍值得探索,不判不可用)。",
+        "Completion": {
+          "PlayerBool": "hasDoubleJump"
+        },
+        "SupersededBy": [],
+        "Reachability": [],
+        "TargetScene": "Abyss_18",
+        "DesignNote": "recommended。帝王之翼非普通结局必需，但是真结局白色宫殿的常规可达能力；与 sg09 同场景 Abyss_18（击败即掉落）。SupersededBy=[]；命中 DeprioritizedBy（梦者标记、killedFinalBoss）→Deprioritized，仍值得探索。",
+        "DeprioritizedBy": [
+          "monomonDefeated",
+          "hegemolDefeated",
+          "lurienDefeated",
+          "killedFinalBoss"
+        ]
+      },
+      {
+        "Id": "sg11_monomon",
+        "Icon": "bench.png",
+        "Kind": "required",
+        "Group": "dreamers",
+        "Stage": 4,
+        "NoSpoilerTitle": "寻找第一处封印",
+        "NoSpoilerHint": "有一道封印藏在雾气与书卷之间。",
+        "BlockHint": "需要一件能窥探梦境的器物。",
+        "Completion": {
+          "PlayerBool": "monomonDefeated"
+        },
+        "SupersededBy": [],
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ],
+        "Reachability": [],
+        "TargetScene": "Fungus3_archive",
+        "DesignNote": "required，Group=dreamers。三梦者并列之一，仅梦钉为 Availability 硬前置，组内无顺序。",
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "sg12_herrah",
+        "Icon": "bench.png",
+        "Kind": "required",
+        "Group": "dreamers",
+        "Stage": 4,
+        "NoSpoilerTitle": "寻找第二处封印",
+        "NoSpoilerHint": "另一道封印藏在幽深的巢穴里。",
+        "BlockHint": "需要一件能窥探梦境的器物。",
+        "Completion": {
+          "PlayerBool": "hegemolDefeated"
+        },
+        "SupersededBy": [],
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            }
+          ]
+        ],
+        "Reachability": [],
+        "TargetScene": "Deepnest_Spider_Town",
+        "DesignNote": "required，Group=dreamers。并列之一。",
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "sg13_lurien",
+        "Icon": "bench.png",
+        "Kind": "required",
+        "Group": "dreamers",
+        "Stage": 4,
+        "NoSpoilerTitle": "寻找第三处封印",
+        "NoSpoilerHint": "最后一道封印藏在城市高塔的顶端。",
+        "BlockHint": "需要窥探梦境的器物，并抵达雨水之城的高处。",
+        "Completion": {
+          "PlayerBool": "lurienDefeated"
+        },
+        "SupersededBy": [],
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "hasDreamNail"
+            },
+            {
+              "PlayerBool": "visitedRuins"
+            }
+          ]
+        ],
+        "Reachability": [],
+        "TargetScene": "Ruins2_11",
+        "DesignNote": "required，Group=dreamers。visitedRuins 为 Lurien 专属区域前置(AND)，只挡自己。你的问题6相关:这证明进城目标是 Lurien 的真实前置，故 sg05_city 的 SupersededBy 不能含 hasDreamNail。",
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "sg14_final_boss",
+        "Icon": "bench.png",
+        "Kind": "required",
+        "Group": null,
+        "Stage": 5,
+        "NoSpoilerTitle": "前往圣殿深处",
+        "NoSpoilerHint": "三道封印都已解除，前方的大门已经开启。",
+        "BlockHint": "还有封印尚未解除。",
+        "Completion": {
+          "PlayerBool": "killedFinalBoss"
+        },
+        "SupersededBy": [],
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "monomonDefeated"
+            },
+            {
+              "PlayerBool": "hegemolDefeated"
+            },
+            {
+              "PlayerBool": "lurienDefeated"
+            }
+          ]
+        ],
+        "Reachability": [],
+        "TargetScene": "Ruins2_03",
+        "DesignNote": "required 骨架终点。三梦者 AND 硬前置(单外层数组=AND)，不含国王印记。killedFinalBoss 置位时机需实机验证。",
+        "DeprioritizedBy": []
+      }
+    ],
+    "_stateModel": "v3.4.4 六态：Available(已配置的 Prerequisites/Reachability/ActivationRequirements 条件均满足,主推荐;不代表已通过实机验证能够抵达目标场景) / Blocked(缺 Prerequisites 进度前置) / ReachableMismatch(进度满足但缺 Reachability 区域可达 或 ActivationRequirements 触发条件) / Deprioritized(当前不优先但仍有独立探索价值,次级展示,不判不可用) / Superseded(已被实际进度越过,当前引导目标确已失去意义,仅进度详情显示) / Completed(已完成,隐藏)。判定优先级(与设计稿 §1 完全一致,逐字一致)：Completed > Superseded > Blocked > ReachableMismatch > Deprioritized > Available。即先判完成/真越过/进度阻塞/可达阻塞,这些都不构成阻塞时才降为次级推荐。注意：DeprioritizedBy 命中不得覆盖真正的 Blocked/ReachableMismatch。Deprioritized 与 Superseded 严格分离：单纯获得后续能力或通关都不判 Superseded。",
+    "_scheduling": "v3.4.4 调度四步且仅此四步：①逐项独立评估(每项只看自身 Prerequisites/Reachability/ActivationRequirements/SupersededBy/DeprioritizedBy/Completion,不看数组顺序、不看其他目标、不看 Stage、不看 currentStage) → ②状态判定(六态,优先级 Completed>Superseded>Blocked>ReachableMismatch>Deprioritized>Available) → ③Group 组织(仅并列展示,不建立组间先后关系) → ④Stage 排序(仅排序,不隐藏)。硬性禁令：不得用 |Stage-currentStage|<=1 或任何 Stage 窗口过滤目标；不得因某 Group 未完成而隐藏另一 Group；不得因数组顺序靠后而隐藏目标。界面空间不足时折叠或降优先级,但不得判为不可用。【可序列化契约 v3.4.4】Reachability 与 ActivationRequirements 使用同一结构(二者同构)：外层数组=OR,内层数组=AND(与 Prerequisites 同构)；平铺数组 [{\"PlayerBool\":...}] 向后兼容,视为单分支 AND；反序列化时按首个元素类型判别(对象=平铺AND,数组=嵌套OR-of-AND)；任一分支全满足即视为可达/可触发。两字段均有独立反序列化与 OR-of-AND 判定测试。",
+    "_sceneResolutionContract": {
+      "version": "v3.4.4",
+      "fieldPriority": [
+        "TargetSceneStatus",
+        "GoalScene",
+        "NavigationStartScene",
+        "TargetScene"
+      ],
+      "placeholderPrefix": "Unverified_",
+      "states": {
+        "Verified": {
+          "allowPreciseNavigation": true,
+          "goalValidityRequired": [
+            "EXISTS",
+            "NOT_EMPTY",
+            "NOT_PLACEHOLDER"
+          ]
+        },
+        "Unverified": {
+          "allowPreciseNavigation": false,
+          "allowRegionHint": true
+        }
+      },
+      "rules": [
+        "R1: TargetSceneStatus 缺失或非法 -> DenyPrecise（默认拒绝，不猜测）",
+        "R2: GoalScene 为占位符(Unverified_ 前缀) -> 禁止作为寻路终点",
+        "R3: Verified + 有效 GoalScene -> PreciseNavigation，终点=GoalScene",
+        "R4: Verified + 无效 GoalScene -> DenyPrecise（不回退旧 TargetScene）",
+        "R5: Unverified + NavigationStartScene -> RegionHintOnly，提示=NavigationStartScene",
+        "R6: Unverified + 有效 GoalScene 但无 NavigationStartScene -> DenyPrecise",
+        "R7: 旧 TargetScene 仅兼容用途，不作终点、不覆盖契约、不绕过状态检查",
+        "R8: AppScene 与旧 TargetScene 同等——仅兼容用途，不作终点、不覆盖契约、不绕过状态检查"
+      ],
+      "legacyTargetScene": {
+        "role": "COMPATIBILITY_ONLY",
+        "canOverrideContract": false,
+        "canBypassStatusCheck": false,
+        "canBeFallbackDestination": false
+      },
+      "legacyFields": [
+        "TargetScene",
+        "AppScene"
+      ],
+      "legacyAppScene": {
+        "role": "COMPATIBILITY_ONLY",
+        "canOverrideContract": false,
+        "canBypassStatusCheck": false,
+        "canBeFallbackDestination": false
+      }
+    }
+  },
+  {
+    "Id": "story_guide_optional",
+    "Name": "可选探索",
+    "EnglishName": "Optional Exploration",
+    "IsSaveCompletion": true,
+    "_design": "v3.4.4：可选路线跨组自由探索不变(Group 仅并列、Prerequisites 仅判自身、Stage 仅排序)。op02 King's Brand：hasDoubleJump 从 Prerequisites 移出——它不是进度硬前置,而是常规路线可达条件,且存在特殊路线；无已确认的 PlayerData 字段表示'已抵达王国边缘',故采用降级方案：Prerequisites=[]、Reachability 不设硬阻塞,hasDoubleJump 仅作 BlockHint 提示,不把特殊路线玩家误判为 Blocked/ReachableMismatch(待实机确认字段后再补 OR 可达条件)。op03/op06 入口场景加 TargetSceneStatus=Unverified；op06 分离 NavigationStartScene(导航起点) 与 GoalScene(实际目标),避免临时起点被误当目的地。",
+    "Steps": [
+      {
+        "Id": "op01_false_knight",
+        "Icon": "bench.png",
+        "Kind": "optional",
+        "Group": null,
+        "Stage": 0,
+        "NoSpoilerTitle": "穿过前方的阻拦",
+        "NoSpoilerHint": "有什么东西挡住了通往深处的路。可以绕开，也可以正面应对。",
+        "BlockHint": null,
+        "Completion": {
+          "PlayerBool": "killedFalseKnight"
+        },
+        "Reachability": [],
+        "TargetScene": "Crossroads_10",
+        "DesignNote": "可跳过战斗，只在可选路线。Stage 0 仅作排序锚点,不保证可见；可见性由自身状态判定,与 Stage 无关。",
+        "SupersededBy": [],
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "op02_kings_brand",
+        "Icon": "bench.png",
+        "Kind": "optional",
+        "Group": null,
+        "Stage": 6,
+        "NoSpoilerTitle": "寻找王国的凭证",
+        "NoSpoilerHint": "在王国边缘的尽头，有一件象征王族的东西。",
+        "BlockHint": "通常需要一种能滑翔越过高处的能力才能抵达王国边缘；也存在不依赖该能力的特殊路线。此提示不构成硬性阻塞——若你已通过其他方式抵达，可径直前往。",
+        "Completion": {
+          "PlayerBool": "hasKingsBrand"
+        },
+        "Prerequisites": [],
+        "Reachability": [],
+        "TargetScene": "Deepnest_East_Hornet",
+        "DesignNote": "King's Brand 真实用途:开启古老盆地通往深渊的入口(导航图边 Abyss_04→Abyss_06_Core 门控 hasKingsBrand)。非白宫门票、非普通结局必需。Stage 6 仅排序,不设阶段过滤。【v3.4.1】hasDoubleJump 从 Prerequisites 移出(降级方案),不误判特殊路线玩家为 Blocked；理由与待确认字段见 ReachabilityNote。",
+        "SupersededBy": [],
+        "DeprioritizedBy": [],
+        "ReachabilityNote": "v3.4.1 降级方案：hasDoubleJump 是常规路线可达条件,非进度硬前置,且存在特殊路线。当前无已确认的 PlayerData 字段表示'已抵达王国边缘'(本地程序集已清理、历史反射未确认、联网未获权威字段清单),故不设 Reachability 硬阻塞、不使用 dismissed 掩盖误判,hasDoubleJump 仅作 BlockHint 提示。待实机确认可靠字段后,再按外层 OR/内层 AND 补入'hasDoubleJump 常规 OR 已抵达王国边缘 特殊'。 【v3.4.2】ReachabilityStatus=Unverified：本步无硬性前置/可达门槛，全新存档也判 Available；但 Available 仅表示已配置条件满足，不代表实机已验证可达王国边缘。Stage 6 仅排序、不隐藏。",
+        "ReachabilityStatus": "Unverified"
+      },
+      {
+        "Id": "op03_white_palace",
+        "Icon": "bench.png",
+        "Kind": "optional",
+        "Group": null,
+        "Stage": 6,
+        "NoSpoilerTitle": "探寻白色宫殿",
+        "NoSpoilerHint": "觉醒的梦境之力与一双能抵达高处的翅膀，共同指向一座隐藏的宫殿。",
+        "BlockHint": "需要完全觉醒的梦之器物，以及抵达宫殿遗迹的能力。",
+        "Completion": {
+          "PlayerBool": "visitedWhitePalace"
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "dreamNailUpgraded"
+            },
+            {
+              "PlayerBool": "hasDoubleJump"
+            }
+          ]
+        ],
+        "Reachability": [],
+        "TargetScene": "Abyss_18",
+        "AppScene": "Abyss_18",
+        "GoalScene": "White_Palace_01",
+        "TargetSceneNote": "【v3.4 D8 措辞修正】本字段仅为结构验证：JSON 中 TargetScene/AppScene=Abyss_18、GoalScene=White_Palace_01 已确认存在。但 Palace Grounds 对应的精确 Abyss_XX 编号尚未确认,Abyss_18 仅作临时导航候选,不能证明是真实白宫入口。D8 结论应为'白宫入口字段结构验证通过,真实场景映射待验证',不得记为'白宫导航验证通过'。",
+        "DesignNote": "前置 dreamNailUpgraded(觉醒梦钉对 Kingsmould 尸体使用) + hasDoubleJump(帝王之翼抵达 Palace Grounds)。四源一致。King's Brand 已从前置移除。 【v3.4】TargetSceneStatus=Unverified：入口场景真实映射待实机验证,D8 仅验结构。",
+        "SupersededBy": [],
+        "DeprioritizedBy": [],
+        "TargetSceneStatus": "Unverified",
+        "NavigationPolicy": {
+          "declaredDecision": "DenyPrecise",
+          "reason": "TargetSceneStatus=Unverified 且白宫入口精确场景未确认；GoalScene=White_Palace_01 属梦境内部子图，未经确认不得作为精确终点。"
+        }
+      },
+      {
+        "Id": "op04_kingsoul_right",
+        "Icon": "bench.png",
+        "Kind": "optional",
+        "Group": "kingsoul_fragments",
+        "Stage": 6,
+        "NoSpoilerTitle": "追寻宫殿深处的碎片",
+        "NoSpoilerHint": "宫殿的尽头藏着半件古老的力量。",
+        "BlockHint": "需要先进入那座隐藏的宫殿，并抵达最深处。",
+        "Completion": {
+          "PlayerBool": "gotKingFragment"
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "visitedWhitePalace"
+            }
+          ]
+        ],
+        "Reachability": [],
+        "TargetScene": "White_Palace_20",
+        "TargetSceneNote": "白宫内部王座区域(White_Palace_20，导航图确认存在)。此步为'进入宫殿后'的碎片，GoalScene 与 op03 的入口场景区分。",
+        "DesignNote": "国王之魂右半(苍白之王)。Group=kingsoul_fragments 与 op05 并列，无相互前置——通用 SelectGoals 须同时展示两者(D3)，一半完成只显示另一半(D4)。",
+        "SupersededBy": [],
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "op05_queen_fragment",
+        "Icon": "bench.png",
+        "Kind": "optional",
+        "Group": "kingsoul_fragments",
+        "Stage": 6,
+        "NoSpoilerTitle": "寻找花园里的碎片",
+        "NoSpoilerHint": "在女王花园，另一半力量正等待着你。",
+        "BlockHint": "前往女王花园拜见白色女士。",
+        "Completion": {
+          "PlayerBool": "gotQueenFragment"
+        },
+        "Prerequisites": [],
+        "Reachability": [],
+        "TargetScene": "Room_Queen",
+        "DesignNote": "国王之魂左半(白色女士)。Group=kingsoul_fragments 与 op04 并列，无前置顺序。场景 Room_Queen(导航图确认)。资料:女王花园碎片正常需暗影披风+击败叛徒骑士，属常规路线可达性，未在 JSON 硬编码(见待验证清单)。",
+        "SupersededBy": [],
+        "DeprioritizedBy": []
+      },
+      {
+        "Id": "op06_void_heart",
+        "Icon": "bench.png",
+        "Kind": "optional",
+        "Group": null,
+        "Stage": 7,
+        "NoSpoilerTitle": "深入诞生之地",
+        "NoSpoilerHint": "当两半力量合为一件完整的器物并佩戴它时，深渊深处会产生回应。",
+        "BlockHint": "需要集齐那件古老力量的两半、开启深渊的凭证，并佩戴那件器物。",
+        "Completion": {
+          "PlayerBool": "gotShadeCharm"
+        },
+        "SupersededBy": [],
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotQueenFragment"
+            },
+            {
+              "PlayerBool": "gotKingFragment"
+            }
+          ]
+        ],
+        "Reachability": [
+          {
+            "PlayerBool": "hasKingsBrand"
+          }
+        ],
+        "ReachabilityHint": "v3.4 拆分：Reachability=hasKingsBrand(能否抵达深渊入口的区域门控);ActivationRequirements=equippedCharm_36(抵达后触发诞生之地入口的装备条件)。两者任一不满足→ReachableMismatch,但动态提示区分'缺区域门控'与'需装备器物'。",
+        "DynamicHintMap": {
+          "hasKingsBrand": "需要一件能开启深渊入口的王族凭证（区域可达）。",
+          "equippedCharm_36": "抵达后需在护符栏装备那件刚拼合的器物,入口才会回应（触发条件）。"
+        },
+        "TargetScene": "Abyss_18",
+        "TargetSceneNote": "诞生之地入口在深渊底层(需 hasKingsBrand 开深渊门 Abyss_04→Abyss_06_Core)，佩戴 Kingsoul 后开启隐藏区域。此处 TargetScene 指向古老盆地/深渊入口 Abyss_18 作为导航起点；精确诞生之地场景编号待实机确认。",
+        "DesignNote": "当前字段归属：Prerequisites=两块碎片(gotQueenFragment AND gotKingFragment,进度条件)；Reachability=hasKingsBrand(王印开启深渊入口,区域可达)；ActivationRequirements=equippedCharm_36(抵达后装备 Kingsoul 触发诞生之地入口,非路径可达)。三类条件任一不满足分别判 Blocked/ReachableMismatch,动态提示按 DynamicHintMap 区分'缺区域门控'与'需装备器物'。TargetSceneStatus=Unverified：NavigationStartScene=Abyss_18 仅为导航起点,GoalScene=Unverified_BirthplaceScene 为占位,精确诞生之地场景待实机确认。gotShadeCharm 为完成条件,置位时机需实机验证。取得虚空之心永久锁普通结局,无剧透模式不提前透露。",
+        "DeprioritizedBy": [],
+        "ActivationRequirements": [
+          {
+            "PlayerBool": "equippedCharm_36"
+          }
+        ],
+        "TargetSceneStatus": "Unverified",
+        "NavigationStartScene": "Abyss_18",
+        "GoalScene": "Unverified_BirthplaceScene",
+        "SceneMappingNote": "v3.4.1 场景映射区分：NavigationStartScene=Abyss_18(导航起点,古老盆地/深渊入口),GoalScene=Unverified_BirthplaceScene(实际目标'诞生之地'的精确场景编号尚未确认,占位符,不可用于寻路终点),TargetSceneStatus=Unverified。TargetScene 保留 Abyss_18 仅为兼容旧字段,不得被 HUD/寻路当作真实目的地。",
+        "NavigationPolicy": {
+          "declaredDecision": "RegionHintOnly",
+          "reason": "TargetSceneStatus=Unverified + GoalScene=占位符(Unverified_BirthplaceScene)；仅允许 NavigationStartScene=Abyss_18 作区域级起点，旧 TargetScene 不作终点。"
+        }
+      },
+      {
+        "Id": "op07_true_ending",
+        "Icon": "bench.png",
+        "Kind": "optional",
+        "Group": null,
+        "Stage": 7,
+        "NoSpoilerTitle": "面对最终的梦",
+        "NoSpoilerHint": "一切尘埃落定前，还有一场隐藏在梦境深处的决战。",
+        "BlockHint": "需要虚空之心与觉醒的梦之器物。",
+        "Completion": {
+          "PlayerBool": "killedHollowKnightPrime"
+        },
+        "Prerequisites": [
+          [
+            {
+              "PlayerBool": "gotShadeCharm"
+            },
+            {
+              "PlayerBool": "dreamNailUpgraded"
+            }
+          ]
+        ],
+        "Reachability": [],
+        "TargetScene": "Ruins2_03",
+        "DesignNote": "AND 前置(单外层双内层)——逐条复核确认。只有虚空之心无觉醒梦钉时不解锁(D/验收6)。killedHollowKnightPrime 反射确认，置位时机需实机验证。",
+        "SupersededBy": [],
+        "DeprioritizedBy": []
+      }
+    ],
+    "_stateModel": "v3.4.4 六态：Available(已配置的 Prerequisites/Reachability/ActivationRequirements 条件均满足,主推荐;不代表已通过实机验证能够抵达目标场景) / Blocked(缺 Prerequisites 进度前置) / ReachableMismatch(进度满足但缺 Reachability 区域可达 或 ActivationRequirements 触发条件) / Deprioritized(当前不优先但仍有独立探索价值,次级展示,不判不可用) / Superseded(已被实际进度越过,当前引导目标确已失去意义,仅进度详情显示) / Completed(已完成,隐藏)。判定优先级(与设计稿 §1 完全一致,逐字一致)：Completed > Superseded > Blocked > ReachableMismatch > Deprioritized > Available。即先判完成/真越过/进度阻塞/可达阻塞,这些都不构成阻塞时才降为次级推荐。注意：DeprioritizedBy 命中不得覆盖真正的 Blocked/ReachableMismatch。Deprioritized 与 Superseded 严格分离：单纯获得后续能力或通关都不判 Superseded。",
+    "_scheduling": "v3.4.4 调度四步且仅此四步：①逐项独立评估(每项只看自身 Prerequisites/Reachability/ActivationRequirements/SupersededBy/DeprioritizedBy/Completion,不看数组顺序、不看其他目标、不看 Stage、不看 currentStage) → ②状态判定(六态,优先级 Completed>Superseded>Blocked>ReachableMismatch>Deprioritized>Available) → ③Group 组织(仅并列展示,不建立组间先后关系) → ④Stage 排序(仅排序,不隐藏)。硬性禁令：不得用 |Stage-currentStage|<=1 或任何 Stage 窗口过滤目标；不得因某 Group 未完成而隐藏另一 Group；不得因数组顺序靠后而隐藏目标。界面空间不足时折叠或降优先级,但不得判为不可用。【可序列化契约 v3.4.4】Reachability 与 ActivationRequirements 使用同一结构(二者同构)：外层数组=OR,内层数组=AND(与 Prerequisites 同构)；平铺数组 [{\"PlayerBool\":...}] 向后兼容,视为单分支 AND；反序列化时按首个元素类型判别(对象=平铺AND,数组=嵌套OR-of-AND)；任一分支全满足即视为可达/可触发。两字段均有独立反序列化与 OR-of-AND 判定测试。",
+    "_stageRule_optional": "可选路线 Stage 仅作排序锚点；不设 |Stage-currentStage|<=1 过滤；任意可选目标只要自身状态非 Completed/Superseded 即应被识别,不因数组顺序或 Stage 差距被隐藏。",
+    "_sceneResolutionContract": {
+      "version": "v3.4.4",
+      "fieldPriority": [
+        "TargetSceneStatus",
+        "GoalScene",
+        "NavigationStartScene",
+        "TargetScene"
+      ],
+      "placeholderPrefix": "Unverified_",
+      "states": {
+        "Verified": {
+          "allowPreciseNavigation": true,
+          "goalValidityRequired": [
+            "EXISTS",
+            "NOT_EMPTY",
+            "NOT_PLACEHOLDER"
+          ]
+        },
+        "Unverified": {
+          "allowPreciseNavigation": false,
+          "allowRegionHint": true
+        }
+      },
+      "rules": [
+        "R1: TargetSceneStatus 缺失或非法 -> DenyPrecise（默认拒绝，不猜测）",
+        "R2: GoalScene 为占位符(Unverified_ 前缀) -> 禁止作为寻路终点",
+        "R3: Verified + 有效 GoalScene -> PreciseNavigation，终点=GoalScene",
+        "R4: Verified + 无效 GoalScene -> DenyPrecise（不回退旧 TargetScene）",
+        "R5: Unverified + NavigationStartScene -> RegionHintOnly，提示=NavigationStartScene",
+        "R6: Unverified + 有效 GoalScene 但无 NavigationStartScene -> DenyPrecise",
+        "R7: 旧 TargetScene 仅兼容用途，不作终点、不覆盖契约、不绕过状态检查",
+        "R8: AppScene 与旧 TargetScene 同等——仅兼容用途，不作终点、不覆盖契约、不绕过状态检查"
+      ],
+      "legacyTargetScene": {
+        "role": "COMPATIBILITY_ONLY",
+        "canOverrideContract": false,
+        "canBypassStatusCheck": false,
+        "canBeFallbackDestination": false
+      },
+      "legacyFields": [
+        "TargetScene",
+        "AppScene"
+      ],
+      "legacyAppScene": {
+        "role": "COMPATIBILITY_ONLY",
+        "canOverrideContract": false,
+        "canBypassStatusCheck": false,
+        "canBeFallbackDestination": false
+      }
+    }
+  }]
