@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using Xunit;
@@ -63,7 +64,7 @@ namespace HallownestWayfinder.Tests
         private static string TokenHex(AssemblyName name)
         {
             byte[] token = name.GetPublicKeyToken() ?? Array.Empty<byte>();
-            return string.Concat(token.Select(value => value.ToString("x2")));
+            return string.Concat(token.Select(value => value.ToString("x2", CultureInfo.InvariantCulture)));
         }
     }
 }
