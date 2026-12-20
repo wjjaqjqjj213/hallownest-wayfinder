@@ -3,6 +3,9 @@
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>HallownestWayfinder</AssemblyName>
     <RootNamespace>HallownestWayfinder</RootNamespace>
+    <!-- F-REL-1: keep the PDB under obj with a project-relative path so the
+         RSDS entry and HKBuildUtils pack target agree without absolute paths. -->
+    <PdbFile>$(IntermediateOutputPath)$(TargetName).pdb</PdbFile>
   </PropertyGroup>
 
   <ItemGroup>
