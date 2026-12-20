@@ -8,7 +8,6 @@
          no build-machine absolute paths and rebuild identically from any directory. -->
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
     <DeterministicSourcePaths>true</DeterministicSourcePaths>
-
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
@@ -17,8 +16,11 @@
     <AssemblyVersion>$(VersionPrefix).0</AssemblyVersion>
     <FileVersion>$(VersionPrefix).0</FileVersion>
   </PropertyGroup>
-</Project>
 
+  <!-- F-REL-1 hardening: fail loudly when deterministic source paths are
+       requested but no SourceRoot could be derived (e.g. building from a
+       source tree without .git metadata). Without SourceRoot the Roslyn
+       mapping silently degrades and absolute build paths leak into the PDB. -->
   <Target Name="RequireGitSourceRootForDeterminism"
           BeforeTargets="CoreCompile"
           Condition="'$(DeterministicSourcePaths)' == 'true'">
