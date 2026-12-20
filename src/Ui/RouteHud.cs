@@ -59,11 +59,13 @@ namespace HallownestWayfinder
             public float BodyHeight;
             public float NavigationHeight;
             public float ChecklistHeight;
+            public float StoryDetailsHeight;
             public float FooterHeight;
             public float PanelHeight;
             public string Heading = string.Empty;
             public string Objective = string.Empty;
             public string Hint = string.Empty;
+            public string StoryDetails = string.Empty;
             public string NavigationText = string.Empty;
             public string? Checklist;
             public string Footer = string.Empty;
@@ -117,6 +119,14 @@ namespace HallownestWayfinder
                     mod.GlobalSettings.FreeNavigationDestination);
                 _navigation = RouteNavigation.ResolveDestination(
                     destination.Scene, mod.CurrentGameState);
+            }
+            else if (mod.IsStoryGuide)
+            {
+                _navigation = mod.CurrentStepIsAvailable
+                    ? RouteNavigation.Resolve(mod.CurrentStep,
+                        mod.CurrentRoute.SceneResolutionContract,
+                        mod.GlobalSettings.NavigationMode == 0, mod.CurrentGameState)
+                    : null;
             }
             else
             {
@@ -179,6 +189,12 @@ namespace HallownestWayfinder
             GUI.Label(new Rect(textX, y + layout.ObjectiveHeight + 8f * layout.Scale,
                 layout.BodyWidth, layout.HintHeight), layout.Hint, _bodyStyle);
             y += layout.BodyHeight + 11f * layout.Scale;
+            if (layout.StoryDetailsHeight > 0f)
+            {
+                GUI.Label(new Rect(panel.x + layout.Padding, y, layout.ContentWidth,
+                    layout.StoryDetailsHeight), layout.StoryDetails, _footerStyle);
+                y += layout.StoryDetailsHeight + 7f * layout.Scale;
+            }
             if (layout.NavigationHeight > 0f)
             {
                 GUI.Label(new Rect(panel.x + layout.Padding, y, layout.ContentWidth,
@@ -251,6 +267,11 @@ namespace HallownestWayfinder
             int currentStep = mod.CurrentStepIndex;
             int completedSteps = mod.CompletedStepCount;
             bool available = mod.CurrentStepIsAvailable;
+            StoryGuideView? storyView = mod.IsStoryGuide ? mod.StoryGuide : null;
+            GoalEvaluation? storyFocus = mod.IsStoryGuide ? mod.StoryGuideFocus : null;
+            string storyDetails = mod.IsStoryGuide && !completed
+                ? StoryGuidePresentation.BuildDetailText(storyView, storyFocus)
+                : string.Empty;
             HudLayout? cached = _layout;
             if (cached != null && cached.RouteId == mod.CurrentRoute.Id &&
                 cached.StepId == (step?.Id ?? string.Empty) && cached.StepIndex == currentStep &&
@@ -268,6 +289,7 @@ namespace HallownestWayfinder
                 cached.FreeNavigationEnabled == mod.GlobalSettings.FreeNavigationEnabled &&
                 cached.FreeNavigationDestination == mod.GlobalSettings.FreeNavigationDestination &&
                 cached.ToggleFreeNavigationKey == mod.GlobalSettings.ToggleFreeNavigationKey &&
+                cached.StoryDetails == storyDetails &&
                 ReferenceEquals(cached.State, layoutState))
                 return cached;
 
@@ -283,6 +305,7 @@ namespace HallownestWayfinder
                 English = LocalizationService.IsEnglish,
                 Available = available,
                 Completed = completed,
+                StoryDetails = storyDetails,
                 NavigationMode = mod.GlobalSettings.NavigationMode,
                 ChecklistMode = mod.GlobalSettings.ChecklistMode,
                 NavigationKind = navigation.Kind,
@@ -330,7 +353,10 @@ namespace HallownestWayfinder
                         layout.FreeNavigationDestinationName) + "  •  " + navigation.Label
                     : navigation.Kind == NavigationKind.Precise
                         ? "◇ " + LocalizationService.Text("navigation") + " " + navigation.Label
-                        : navigation.Kind == NavigationKind.Transport || navigation.Kind == NavigationKind.Arrived
+                        : navigation.Kind == NavigationKind.Transport ||
+                          navigation.Kind == NavigationKind.Arrived ||
+                          navigation.Kind == NavigationKind.RegionHint ||
+                          navigation.Kind == NavigationKind.Denied
                             ? "◇ " + navigation.Label
                             : navigation.Kind == NavigationKind.Unmapped
                                 ? "◇ " + LocalizationService.Text("smart_unmapped")
@@ -339,7 +365,9 @@ namespace HallownestWayfinder
 
             if (completed)
             {
-                layout.Objective = LocalizationService.Text("route_completed");
+                layout.Objective = mod.IsStoryGuide
+                    ? LocalizationService.Text("story_route_completed")
+                    : LocalizationService.Text("route_completed");
                 layout.HeadingHeight = _titleStyle.CalcHeight(new GUIContent(layout.Heading), layout.ContentWidth);
                 layout.ObjectiveHeight = _bodyStyle.CalcHeight(new GUIContent(layout.Objective), layout.ContentWidth);
                 layout.ChecklistHeight = layout.Checklist == null ? 0f :
@@ -363,7 +391,12 @@ namespace HallownestWayfinder
             layout.Hint = "→ " + LocalizationService.StepHint(step);
             string back = Action("back", layout.PreviousKey);
             string hide = layout.Footer;
-            if (mod.IsSaveCompletion)
+            if (mod.IsStoryGuide)
+            {
+                layout.Footer = Action("story_cycle", layout.NextKey) +
+                    "  •  " + back + "  •  " + hide;
+            }
+            else if (mod.IsSaveCompletion)
             {
                 layout.Footer = (available
                     ? LocalizationService.Text("save_analyzed")
@@ -398,8 +431,12 @@ namespace HallownestWayfinder
                 : 0f;
             layout.ChecklistHeight = layout.Checklist == null ? 0f :
                 _footerStyle.CalcHeight(new GUIContent(layout.Checklist), layout.ContentWidth);
+            layout.StoryDetailsHeight = storyDetails.Length == 0 ? 0f :
+                _footerStyle.CalcHeight(new GUIContent(storyDetails), layout.ContentWidth);
             layout.PanelHeight = 25f * layout.Scale + layout.HeadingHeight + 9f * layout.Scale +
-                layout.BodyHeight + 13f * layout.Scale + layout.NavigationHeight +
+                layout.BodyHeight + 13f * layout.Scale +
+                layout.StoryDetailsHeight + (layout.StoryDetailsHeight > 0f ? 7f * layout.Scale : 0f) +
+                layout.NavigationHeight +
                 (layout.NavigationHeight > 0f ? 5f * layout.Scale : 0f) + layout.ChecklistHeight +
                 (layout.ChecklistHeight > 0f ? 7f * layout.Scale : 0f) +
                 layout.FooterHeight + 25f * layout.Scale;
@@ -409,7 +446,7 @@ namespace HallownestWayfinder
 
         private static bool ShouldShowChecklist(HallownestWayfinderMod mod) =>
             mod.GlobalSettings.ChecklistMode != 2 &&
-            (mod.CurrentRoute.Id == "completion_112" || mod.IsSaveCompletion);
+            (mod.CurrentRoute.Id == "completion_112" || mod.IsLegacySaveCompletion);
 
         private static string Action(string key, KeyCode binding) =>
             string.Format(CultureInfo.InvariantCulture, LocalizationService.Text(key),

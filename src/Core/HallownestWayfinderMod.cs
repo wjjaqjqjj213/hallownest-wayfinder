@@ -38,16 +38,44 @@ namespace HallownestWayfinder
         private int _cachedSaveStep = -1;
         private int _cachedCompletedSteps;
         private bool _cachedStepAvailable;
+        private StoryGuideView? _storyView;
+        private int _storyFocusOffset;
+        private int _storyFocusStepIndex = -1;
 
         public RouteProgress Progress { get; private set; } = new RouteProgress();
         public RouteGlobalSettings GlobalSettings { get; private set; } = new RouteGlobalSettings();
         public bool ToggleButtonInsideMenu => true;
         public RoutePlan CurrentRoute => RouteCatalog.Routes[GlobalSettings.ActiveRoute];
         public bool IsSaveCompletion => CurrentRoute.IsSaveCompletion;
+        /// <summary>True only for the frozen v3.4.4 story_guide routes (phase 3/4 flow).</summary>
+        public bool IsStoryGuide => GoalScheduler.CanSchedule(CurrentRoute.Id);
+        /// <summary>True only for routes still driven by the legacy SaveCompletionAnalyzer.</summary>
+        public bool IsLegacySaveCompletion => IsSaveCompletion && !IsStoryGuide;
+        public StoryGuideView? StoryGuide
+        {
+            get
+            {
+                RefreshGameState();
+                return _storyView;
+            }
+        }
+        public GoalEvaluation? StoryGuideFocus
+        {
+            get
+            {
+                RefreshGameState();
+                return _storyView?.Focus(_storyFocusOffset);
+            }
+        }
         public int CurrentStepIndex
         {
             get
             {
+                if (IsStoryGuide)
+                {
+                    RefreshGameState();
+                    return _storyFocusStepIndex;
+                }
                 if (IsSaveCompletion)
                 {
                     RefreshGameState();
@@ -57,20 +85,30 @@ namespace HallownestWayfinder
             }
             private set
             {
-                if (IsSaveCompletion) return;
+                if (IsSaveCompletion || IsStoryGuide) return;
                 Progress.StepByRoute[CurrentRoute.Id] = value;
             }
         }
         public bool HasActiveStep => CurrentStepIndex >= 0 && CurrentStepIndex < CurrentRoute.Steps.Count;
-        public bool IsRouteComplete => CompletedStepCount >= CurrentRoute.Steps.Count;
+        public bool IsRouteComplete => IsStoryGuide
+            ? IsStoryRouteComplete()
+            : CompletedStepCount >= CurrentRoute.Steps.Count;
         public RouteStep? CurrentStep => HasActiveStep ? CurrentRoute.Steps[CurrentStepIndex] : null;
-        public int CompletedStepCount => IsSaveCompletion
-            ? GetSaveCompletedCount()
-            : CurrentStepIndex;
+        public int CompletedStepCount => IsStoryGuide
+            ? GetStoryCompletedCount()
+            : IsSaveCompletion
+                ? GetSaveCompletedCount()
+                : CurrentStepIndex;
         public bool CurrentStepIsAvailable
         {
             get
             {
+                if (IsStoryGuide)
+                {
+                    RefreshGameState();
+                    GoalEvaluation? focus = _storyView?.Focus(_storyFocusOffset);
+                    return focus != null && focus.State == GoalState.Available;
+                }
                 if (!IsSaveCompletion) return true;
                 RefreshGameState();
                 return _cachedStepAvailable;
@@ -92,7 +130,10 @@ namespace HallownestWayfinder
                 .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
                 .InformationalVersion;
             if (informationalVersion != null && informationalVersion.Length > 0)
-                return informationalVersion.Split('+')[0];
+            {
+                int plus = informationalVersion.IndexOf('+');
+                return plus >= 0 ? informationalVersion.Substring(0, plus) : informationalVersion;
+            }
 
             return assembly.GetName().Version?.ToString() ?? "0.0.0";
         }
@@ -337,6 +378,12 @@ namespace HallownestWayfinder
 
         public void ResetCurrentRoute()
         {
+            if (IsStoryGuide)
+            {
+                _storyFocusOffset = 0;
+                InvalidateGameState();
+                return;
+            }
             if (IsSaveCompletion) Progress.SaveCompletionDismissedStepIds.Clear();
             else Progress.StepByRoute[CurrentRoute.Id] = 0;
             _automaticAdvanceErrors.Clear();
@@ -345,6 +392,11 @@ namespace HallownestWayfinder
 
         public void NextStep()
         {
+            if (IsStoryGuide)
+            {
+                CycleStoryFocus(1);
+                return;
+            }
             if (IsSaveCompletion)
             {
                 RouteStep? step = CurrentStep;
@@ -360,6 +412,11 @@ namespace HallownestWayfinder
 
         public void PreviousStep()
         {
+            if (IsStoryGuide)
+            {
+                CycleStoryFocus(-1);
+                return;
+            }
             if (IsSaveCompletion)
             {
                 int count = Progress.SaveCompletionDismissedStepIds.Count;
@@ -385,7 +442,7 @@ namespace HallownestWayfinder
             if (step == null) return;
             try
             {
-                if (step.IsComplete(state) && !IsSaveCompletion) NextStep();
+                if (step.IsComplete(state) && !IsSaveCompletion && !IsStoryGuide) NextStep();
             }
             catch (Exception exception)
             {
@@ -416,6 +473,7 @@ namespace HallownestWayfinder
                 return;
 
             _nextGameStateRefresh = Time.unscaledTime + 0.25f;
+            if (_analysisRouteId != routeId) _storyFocusOffset = 0;
             _analysisRouteId = routeId;
             if (!PlayerDataGameState.TryCapture(out PlayerDataGameState? state) || state == null)
             {
@@ -423,11 +481,36 @@ namespace HallownestWayfinder
                 _cachedSaveStep = -1;
                 _cachedCompletedSteps = 0;
                 _cachedStepAvailable = false;
+                _storyView = null;
+                _storyFocusStepIndex = -1;
                 return;
             }
 
             _gameState = state;
             VanillaRouteGraph.SetGameState(state);
+            if (IsStoryGuide)
+            {
+                try
+                {
+                    _storyView = StoryGuideView.Create(CurrentRoute,
+                        GoalScheduler.Schedule(CurrentRoute, state));
+                }
+                catch (Exception exception)
+                {
+                    _storyView = null;
+                    string errorKey = routeId + "\n<scheduler>";
+                    if (_automaticAdvanceErrors.Add(errorKey))
+                    {
+                        LogError("Failed to schedule route '" + routeId +
+                            "': " + exception);
+                    }
+                }
+                _storyFocusStepIndex = ResolveStoryFocusStepIndex();
+                return;
+            }
+
+            _storyView = null;
+            _storyFocusStepIndex = -1;
             if (!IsSaveCompletion) return;
 
             _cachedSaveStep = SaveCompletionAnalyzer.FindNextStep(CurrentRoute.Steps,
@@ -442,6 +525,46 @@ namespace HallownestWayfinder
         {
             RefreshGameState();
             return _cachedCompletedSteps;
+        }
+
+        private int GetStoryCompletedCount()
+        {
+            RefreshGameState();
+            return _storyView?.CompletedCount ?? 0;
+        }
+
+        private bool IsStoryRouteComplete()
+        {
+            RefreshGameState();
+            return _storyView != null && _storyView.IsComplete;
+        }
+
+        private int ResolveStoryFocusStepIndex()
+        {
+            if (_storyView == null) return -1;
+            GoalEvaluation? focus = _storyView.Focus(_storyFocusOffset);
+            if (focus == null) return -1;
+
+            IReadOnlyList<RouteStep> steps = CurrentRoute.Steps;
+            for (int index = 0; index < steps.Count; index++)
+            {
+                RouteStep step = steps[index];
+                if (step != null && string.Equals(step.Id, focus.StepId, StringComparison.Ordinal))
+                    return index;
+            }
+            return -1;
+        }
+
+        private void CycleStoryFocus(int delta)
+        {
+            RefreshGameState();
+            if (_storyView == null) return;
+
+            int count = _storyView.FocusCandidates.Count;
+            if (count <= 0) return;
+
+            _storyFocusOffset = ((_storyFocusOffset + delta) % count + count) % count;
+            _storyFocusStepIndex = ResolveStoryFocusStepIndex();
         }
 
         private int GetStoredProgress(string routeId)

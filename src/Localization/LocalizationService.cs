@@ -79,8 +79,14 @@ namespace HallownestWayfinder
                 IsEnglish ? EnglishSteps : PortugueseSteps;
             Dictionary<string, StepTranslation> fallback =
                 IsEnglish ? PortugueseSteps : EnglishSteps;
-            if (preferred.TryGetValue(step.Id, out StepTranslation value)) return value.Title;
-            return fallback.TryGetValue(step.Id, out value) ? value.Title : step.Id;
+            if (preferred.TryGetValue(step.Id, out StepTranslation value) &&
+                !string.IsNullOrEmpty(value.Title)) return value.Title;
+            if (fallback.TryGetValue(step.Id, out value) &&
+                !string.IsNullOrEmpty(value.Title)) return value.Title;
+            // Story guide steps are not in the en/pt tables; their no-spoiler
+            // Chinese title is the designed fallback text.
+            if (!string.IsNullOrEmpty(step.NoSpoilerTitle)) return step.NoSpoilerTitle!;
+            return step.Id;
         }
 
         public static string StepHint(RouteStep step)
@@ -90,8 +96,12 @@ namespace HallownestWayfinder
                 IsEnglish ? EnglishSteps : PortugueseSteps;
             Dictionary<string, StepTranslation> fallback =
                 IsEnglish ? PortugueseSteps : EnglishSteps;
-            if (preferred.TryGetValue(step.Id, out StepTranslation value)) return value.Hint;
-            return fallback.TryGetValue(step.Id, out value) ? value.Hint : step.Id;
+            if (preferred.TryGetValue(step.Id, out StepTranslation value) &&
+                !string.IsNullOrEmpty(value.Hint)) return value.Hint;
+            if (fallback.TryGetValue(step.Id, out value) &&
+                !string.IsNullOrEmpty(value.Hint)) return value.Hint;
+            if (!string.IsNullOrEmpty(step.NoSpoilerHint)) return step.NoSpoilerHint!;
+            return step.Id;
         }
 
         public static string? StepTransport(RouteStep step)
@@ -124,10 +134,9 @@ namespace HallownestWayfinder
                     string line;
                     while ((line = reader.ReadLine()) != null)
                     {
-                        if (string.IsNullOrWhiteSpace(line) ||
-                            line.StartsWith("#", StringComparison.Ordinal)) continue;
+                        if (string.IsNullOrWhiteSpace(line) || line[0] == '#') continue;
                         string[] columns = line.Split(ColumnSeparator, 3);
-                        if (columns.Length >= 2 && columns[0].StartsWith("@", StringComparison.Ordinal))
+                        if (columns.Length >= 2 && columns[0].Length > 0 && columns[0][0] == '@')
                         {
                             ui[columns[0].Substring(1)] = columns[1];
                             continue;

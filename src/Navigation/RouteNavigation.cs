@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using HutongGames.PlayMaker;
 using UnityEngine;
@@ -13,7 +14,9 @@ namespace HallownestWayfinder
         General,
         Transport,
         Arrived,
-        Unmapped
+        Unmapped,
+        RegionHint,
+        Denied
     }
 
     public struct NavigationResult
@@ -42,6 +45,17 @@ namespace HallownestWayfinder
         private static readonly List<Transform> SceneTransforms = new List<Transform>();
 
         public static NavigationResult Resolve(RouteStep? step, bool intelligent,
+            IGameState? gameState = null) =>
+            Resolve(step, null, intelligent, gameState);
+
+        /// <summary>
+        /// Story guide routes pass their frozen _sceneResolutionContract here so
+        /// TargetSceneStatus > GoalScene > NavigationStartScene decides the
+        /// destination. Legacy routes pass a null contract and keep the old
+        /// GetTargetScene() path unchanged.
+        /// </summary>
+        public static NavigationResult Resolve(RouteStep? step,
+            SceneResolutionContract? contract, bool intelligent,
             IGameState? gameState = null)
         {
             if (step == null)
@@ -49,6 +63,31 @@ namespace HallownestWayfinder
 
             if (!intelligent)
                 return General(step.ArrowDegrees);
+
+            string? contractDestination = null;
+            if (contract != null)
+            {
+                SceneResolutionResult resolution = SceneResolver.Resolve(step, contract);
+                if (resolution.Decision == SceneResolutionDecision.DenyPrecise)
+                {
+                    return new NavigationResult
+                    {
+                        Kind = NavigationKind.Denied,
+                        Label = LocalizationService.Text("story_navigation_denied")
+                    };
+                }
+                if (resolution.Decision == SceneResolutionDecision.RegionHintOnly)
+                {
+                    return new NavigationResult
+                    {
+                        Kind = NavigationKind.RegionHint,
+                        Label = string.Format(CultureInfo.InvariantCulture,
+                            LocalizationService.Text("story_region_hint"),
+                            resolution.Scene ?? string.Empty)
+                    };
+                }
+                contractDestination = resolution.Scene;
+            }
 
             string? scene = GameManager.instance == null ? null : GameManager.instance.sceneName;
             Vector3 hero = HeroController.instance == null
@@ -100,9 +139,11 @@ namespace HallownestWayfinder
                 };
             }
 
-            string? destinationScene = gameState == null
-                ? step.GetTargetScene()
-                : step.GetTargetScene(gameState);
+            string? destinationScene = contract != null
+                ? contractDestination
+                : gameState == null
+                    ? step.GetTargetScene()
+                    : step.GetTargetScene(gameState);
             string? transportInstruction = LocalizationService.StepTransport(step);
             if (destinationScene != null && destinationScene.Length > 0)
             {

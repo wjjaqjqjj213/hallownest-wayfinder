@@ -18,6 +18,7 @@ namespace HallownestWayfinder
             public string? RequiredPlayerBool;
         }
 
+        private static readonly char[] FieldSeparator = { '|' };
         private static readonly Dictionary<string, List<Edge>> Edges = Load();
         private static readonly string[] RequiredFields = CollectRequiredFields();
         private static readonly Dictionary<string, string> Cache = new Dictionary<string, string>();
@@ -50,14 +51,16 @@ namespace HallownestWayfinder
                 return !string.IsNullOrEmpty(door);
             }
 
-            Queue<string> queue = new Queue<string>();
+            // FIFO frontier stored in a list with a head cursor (no Queue<T>, which
+            // lives in mscorlib on Mono but in System.dll on .NET Framework).
+            List<string> frontier = new List<string> { fromScene };
+            int head = 0;
             HashSet<string> visited = new HashSet<string>(StringComparer.Ordinal) { fromScene };
             Dictionary<string, Tuple<string, string>> previous = new Dictionary<string, Tuple<string, string>>();
-            queue.Enqueue(fromScene);
 
-            while (queue.Count > 0)
+            while (head < frontier.Count)
             {
-                string scene = queue.Dequeue();
+                string scene = frontier[head++];
                 if (!Edges.TryGetValue(scene, out List<Edge>? outgoing)) continue;
 
                 foreach (Edge edge in outgoing)
@@ -79,7 +82,7 @@ namespace HallownestWayfinder
                         door = firstDoor;
                         return true;
                     }
-                    queue.Enqueue(edge.TargetScene);
+                    frontier.Add(edge.TargetScene);
                 }
             }
 
@@ -127,7 +130,7 @@ namespace HallownestWayfinder
                     while ((line = reader.ReadLine()) != null)
                     {
                         if (line.Length == 0 || line[0] == '#') continue;
-                        string[] parts = line.Split('|');
+                        string[] parts = line.Split(FieldSeparator);
                         if (parts.Length != 5) continue;
                         if (!result.TryGetValue(parts[0], out List<Edge>? list))
                             result[parts[0]] = list = new List<Edge>();

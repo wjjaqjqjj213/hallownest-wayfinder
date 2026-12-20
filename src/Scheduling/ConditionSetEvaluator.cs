@@ -14,6 +14,7 @@ namespace HallownestWayfinder
             PlayerDataPrerequisite[][]? branches, IGameState? state)
         {
             List<ConditionDiagnostic> diagnostics = new List<ConditionDiagnostic>();
+            List<string> unsatisfiedFields = new List<string>();
             if (branches == null || branches.Length == 0)
             {
                 return new ConditionEvaluationResult
@@ -57,10 +58,17 @@ namespace HallownestWayfinder
                 for (int conditionIndex = 0;
                     conditionIndex < branch.Length; conditionIndex++)
                 {
-                    if (!EvaluateCondition(branch[conditionIndex], state,
+                    PlayerDataPrerequisite? condition = branch[conditionIndex];
+                    if (!EvaluateCondition(condition, state,
                         branchIndex, conditionIndex, diagnostics))
                     {
                         branchSatisfied = false;
+                        string? field = condition == null ? null :
+                            !string.IsNullOrEmpty(condition.PlayerBool)
+                                ? condition.PlayerBool
+                                : condition.PlayerInt;
+                        if (!string.IsNullOrEmpty(field))
+                            unsatisfiedFields.Add(field!);
                     }
                 }
 
@@ -75,7 +83,8 @@ namespace HallownestWayfinder
                     : ConditionSetShape.ConfiguredBranches,
                 BranchCount = branches.Length,
                 EmptyBranchCount = emptyBranchCount,
-                Diagnostics = diagnostics
+                Diagnostics = diagnostics,
+                UnsatisfiedFields = unsatisfiedFields
             };
         }
 

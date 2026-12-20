@@ -33,22 +33,59 @@ namespace HallownestWayfinder
                     CheckAll(errors, checkedFields, route, step,
                         completion.PlayerIntSum, typeof(int));
 
-                    if (step.Prerequisites == null) continue;
-                    foreach (PlayerDataPrerequisite[] alternative in step.Prerequisites)
+                    if (step.Prerequisites != null)
                     {
-                        if (alternative == null) continue;
-                        foreach (PlayerDataPrerequisite condition in alternative)
+                        foreach (PlayerDataPrerequisite[] alternative in step.Prerequisites)
                         {
-                            if (condition == null) continue;
-                            Check(errors, checkedFields, route, step,
-                                condition.PlayerBool, typeof(bool));
-                            Check(errors, checkedFields, route, step,
-                                condition.PlayerInt, typeof(int));
+                            if (alternative == null) continue;
+                            CheckConditionList(errors, checkedFields, route, step, alternative);
                         }
                     }
+
+                    CheckConditionBranches(errors, checkedFields, route, step,
+                        step.Reachability);
+                    CheckConditionBranches(errors, checkedFields, route, step,
+                        step.ActivationRequirements);
+                    CheckMarkerList(errors, checkedFields, route, step, step.SupersededBy);
+                    CheckMarkerList(errors, checkedFields, route, step, step.DeprioritizedBy);
                 }
             }
             return errors;
+        }
+
+        private static void CheckConditionBranches(List<string> errors,
+            HashSet<string> checkedFields, RoutePlan route, RouteStep step,
+            PlayerDataPrerequisite[][]? branches)
+        {
+            if (branches == null) return;
+            foreach (PlayerDataPrerequisite[] branch in branches)
+            {
+                if (branch == null) continue;
+                CheckConditionList(errors, checkedFields, route, step, branch);
+            }
+        }
+
+        private static void CheckConditionList(List<string> errors,
+            HashSet<string> checkedFields, RoutePlan route, RouteStep step,
+            PlayerDataPrerequisite[] conditions)
+        {
+            foreach (PlayerDataPrerequisite condition in conditions)
+            {
+                if (condition == null) continue;
+                Check(errors, checkedFields, route, step,
+                    condition.PlayerBool, typeof(bool));
+                Check(errors, checkedFields, route, step,
+                    condition.PlayerInt, typeof(int));
+            }
+        }
+
+        private static void CheckMarkerList(List<string> errors,
+            HashSet<string> checkedFields, RoutePlan route, RouteStep step,
+            string[]? markers)
+        {
+            if (markers == null) return;
+            foreach (string marker in markers)
+                Check(errors, checkedFields, route, step, marker, typeof(bool));
         }
 
         public static IReadOnlyList<string> ValidatePlayerDataFields(

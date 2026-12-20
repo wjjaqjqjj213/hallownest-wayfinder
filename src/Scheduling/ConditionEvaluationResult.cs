@@ -16,6 +16,14 @@ namespace HallownestWayfinder
         public IReadOnlyList<ConditionDiagnostic> Diagnostics { get; set; } =
             Array.Empty<ConditionDiagnostic>();
 
+        /// <summary>
+        /// Field names of conditions that evaluated false (satisfied conditions
+        /// and unknown fields are listed separately in Diagnostics. Used only
+        /// for player-facing hints; it never changes IsSatisfied.
+        /// </summary>
+        public IReadOnlyList<string> UnsatisfiedFields { get; set; } =
+            Array.Empty<string>();
+
         public bool HasUnknownCondition
         {
             get

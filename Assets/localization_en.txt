@@ -346,3 +346,18 @@ grub_hive_internal|The Hive • Interior|Cross the large inner chambers using th
 grub_collector|Tower of Love • Three grubs|Defeat the Collector and break all three jars in the upper room.
 grub_watcher|Watcher's Spire|Open the levers and search above the tower's right exit.
 
+# Story guide (v3.4.4) — new interface copy is Simplified Chinese by design.
+@route.story_guide|主线指引
+@route.story_guide_optional|可选探索
+@story_also_available|同时可做：{0}
+@story_blocked|受阻：{0}
+@story_reachability_mismatch|条件未满足：{0}
+@story_deprioritized|次要：{0}
+@story_more|{0} 等 {1} 项
+@story_blocked_default|前置条件尚未满足。
+@story_reachability_default|当前尚未满足靠近或触发条件。
+@story_cycle|{0} 切换目标
+@story_route_completed|主线指引已完成
+@story_region_hint|区域提示：前往 {0}
+@story_navigation_denied|目标场景尚未验证，暂不显示精确导航
+

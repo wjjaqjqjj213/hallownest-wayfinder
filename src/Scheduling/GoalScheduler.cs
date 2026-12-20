@@ -18,7 +18,7 @@ namespace HallownestWayfinder
             };
 
         public static bool CanSchedule(string? routeId) =>
-            !string.IsNullOrEmpty(routeId) && ScheduledRouteIds.Contains(routeId);
+            !string.IsNullOrEmpty(routeId) && ScheduledRouteIds.Contains(routeId!);
 
         public static ScheduleResult Schedule(RoutePlan route, IGameState state)
         {

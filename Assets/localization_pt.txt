@@ -335,3 +335,18 @@ grub_hive_external|Colmeia • Entrada|Quebre a parede do túnel do bonde e expl
 grub_hive_internal|Colmeia • Interior|Atravesse as grandes câmaras internas usando os insetos como plataformas.
 grub_collector|Torre do Amor • Três larvas|Derrote o Colecionador e quebre as três jarras no salão superior.
 grub_watcher|Torre do Vigia|Abra as alavancas e procure a sala acima da saída direita da torre.
+
+# Story guide (v3.4.4) — new interface copy is Simplified Chinese by design.
+@route.story_guide|主线指引
+@route.story_guide_optional|可选探索
+@story_also_available|同时可做：{0}
+@story_blocked|受阻：{0}
+@story_reachability_mismatch|条件未满足：{0}
+@story_deprioritized|次要：{0}
+@story_more|{0} 等 {1} 项
+@story_blocked_default|前置条件尚未满足。
+@story_reachability_default|当前尚未满足靠近或触发条件。
+@story_cycle|{0} 切换目标
+@story_route_completed|主线指引已完成
+@story_region_hint|区域提示：前往 {0}
+@story_navigation_denied|目标场景尚未验证，暂不显示精确导航

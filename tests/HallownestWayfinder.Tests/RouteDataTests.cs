@@ -33,7 +33,9 @@ namespace HallownestWayfinder.Tests
                 ["completion_112"] = 155,
                 ["speedrun_5h"] = 49,
                 ["grubs_46"] = 44,
-                ["save_completion"] = 154
+                ["save_completion"] = 154,
+                ["story_guide"] = 14,
+                ["story_guide_optional"] = 7
             };
 
             Assert.Equal(expected.Count, RouteCatalog.Routes.Count);
@@ -80,18 +82,30 @@ namespace HallownestWayfinder.Tests
         }
 
         [Fact]
-        public void EveryStepHasEnglishAndPortugueseLocalization()
+        public void EveryStepHasLocalizationOrNoSpoilerFallback()
         {
             HashSet<string> english = ReadLocalizationIds("localization_en.txt");
             HashSet<string> portuguese = ReadLocalizationIds("localization_pt.txt");
 
             foreach ((RoutePlan route, RouteStep step) in AllSteps())
             {
-                Assert.True(english.Contains(step.Id),
-                    $"Route '{route.Id}', step '{step.Id}' is missing English localization.");
-                Assert.True(portuguese.Contains(step.Id),
-                    $"Route '{route.Id}', step '{step.Id}' is missing Portuguese localization.");
+                bool localized = english.Contains(step.Id) && portuguese.Contains(step.Id);
+                bool noSpoilerFallback =
+                    !string.IsNullOrEmpty(step.NoSpoilerTitle) &&
+                    !string.IsNullOrEmpty(step.NoSpoilerHint);
+                Assert.True(localized || noSpoilerFallback,
+                    $"Route '{route.Id}', step '{step.Id}' is missing localization and no-spoiler fallback.");
             }
+        }
+
+        [Fact]
+        public void StoryGuideTitlesAndHintsFallBackToNoSpoilerChineseText()
+        {
+            RouteStep step = Route("story_guide").Steps.Single(candidate => candidate.Id == "sg01_crossroads");
+
+            Assert.Equal(step.NoSpoilerTitle, LocalizationService.StepTitle(step));
+            Assert.Equal(step.NoSpoilerHint, LocalizationService.StepHint(step));
+            Assert.False(string.IsNullOrEmpty(LocalizationService.RouteName(Route("story_guide"))));
         }
 
         [Fact]
@@ -411,6 +425,202 @@ namespace HallownestWayfinder.Tests
             Assert.Equal(11, progress.StepByRoute["completion_112"]);
             Assert.Equal(7, progress.StepByRoute["speedrun_5h"]);
             Assert.Equal(23, progress.StepByRoute["grubs_46"]);
+        }
+
+        [Fact]
+        public void StoryGuideInitialScheduleSplitsAvailableAndBlockedGoals()
+        {
+            RoutePlan route = Route("story_guide");
+            FakeGameState state = new FakeGameState();
+
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+
+            Assert.Equal(14, view.TotalCount);
+            Assert.Equal(10, view.Available.Count);
+            Assert.Equal(4, view.Blocked.Count);
+            Assert.Empty(view.ReachabilityMismatch);
+            Assert.Empty(view.Deprioritized);
+            Assert.Empty(view.Completed);
+            Assert.Equal(0, view.CurrentStage);
+            Assert.Equal("sg01_crossroads", view.Focus(0)!.StepId);
+            Assert.Equal(10, view.FocusCandidates.Count);
+            Assert.False(view.IsComplete);
+        }
+
+        [Fact]
+        public void StoryGuideViewHidesCompletedGoalAndFollowsNextStage()
+        {
+            RoutePlan route = Route("story_guide");
+            FakeGameState state = new FakeGameState();
+            state.VisitedScenes.Add("Crossroads_01");
+
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+
+            Assert.Equal(1, view.CompletedCount);
+            Assert.Contains(view.Completed, goal => goal.StepId == "sg01_crossroads");
+            Assert.DoesNotContain(view.FocusCandidates, goal => goal.StepId == "sg01_crossroads");
+            Assert.Equal(3, view.CurrentStage);
+            Assert.Equal("sg08_dream_nail", view.Focus(0)!.StepId);
+        }
+
+        [Fact]
+        public void StoryGuideViewKeepsDreamersSideBySideAfterDreamNail()
+        {
+            RoutePlan route = Route("story_guide");
+            FakeGameState state = new FakeGameState();
+            state.VisitedScenes.Add("Crossroads_01");
+            state.Bools["hasDreamNail"] = true;
+
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+
+            string[] availableIds = view.Available.Select(goal => goal.StepId).ToArray();
+            Assert.Contains("sg11_monomon", availableIds);
+            Assert.Contains("sg12_herrah", availableIds);
+            Assert.Contains(view.Blocked, goal => goal.StepId == "sg13_lurien");
+            Assert.Contains(view.Blocked, goal => goal.StepId == "sg14_final_boss");
+            Assert.Equal(4, view.CurrentStage);
+            Assert.Equal("sg11_monomon", view.Focus(0)!.StepId);
+        }
+
+        [Fact]
+        public void StoryGuideOptionalRouteSchedulesIndependently()
+        {
+            RoutePlan route = Route("story_guide_optional");
+            FakeGameState state = new FakeGameState();
+
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+
+            Assert.Equal(7, view.TotalCount);
+            Assert.Equal(-1, view.CurrentStage);
+            Assert.Equal("op01_false_knight", view.Focus(0)!.StepId);
+            Assert.Contains(view.Available, goal => goal.StepId == "op02_kings_brand");
+            Assert.Contains(view.Available, goal => goal.StepId == "op05_queen_fragment");
+            Assert.Contains(view.Blocked, goal => goal.StepId == "op03_white_palace");
+            Assert.Contains(view.Blocked, goal => goal.StepId == "op06_void_heart");
+            Assert.DoesNotContain(view.Schedule.Goals,
+                goal => goal.StepId.StartsWith("sg", StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public void SceneResolverEnforcesFrozenContractForStorySteps()
+        {
+            RoutePlan route = Route("story_guide_optional");
+            SceneResolutionContract contract = route.SceneResolutionContract!;
+            RouteStep op03 = route.Steps.Single(step => step.Id == "op03_white_palace");
+            RouteStep op06 = route.Steps.Single(step => step.Id == "op06_void_heart");
+            RouteStep op01 = route.Steps.Single(step => step.Id == "op01_false_knight");
+
+            SceneResolutionResult op03Result = SceneResolver.Resolve(op03, contract);
+            Assert.Equal(SceneResolutionDecision.DenyPrecise, op03Result.Decision);
+            Assert.Null(op03Result.Scene);
+
+            SceneResolutionResult op06Result = SceneResolver.Resolve(op06, contract);
+            Assert.Equal(SceneResolutionDecision.RegionHintOnly, op06Result.Decision);
+            Assert.Equal("Abyss_18", op06Result.Scene);
+
+            // A legacy TargetScene alone never becomes a verified destination.
+            SceneResolutionResult op01Result = SceneResolver.Resolve(op01, contract);
+            Assert.Equal(SceneResolutionDecision.DenyPrecise, op01Result.Decision);
+            Assert.Null(op01Result.Scene);
+        }
+
+        [Fact]
+        public void StoryGuidePresentationListsSideBySideGoalsAndBlockedBucket()
+        {
+            RoutePlan route = Route("story_guide");
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, new FakeGameState()));
+
+            string text = StoryGuidePresentation.BuildDetailText(view, view.Focus(0));
+
+            Assert.Contains("同时可做", text);
+            Assert.Contains("受阻：", text);
+        }
+
+        [Fact]
+        public void StoryGuidePresentationUsesDynamicHintMapForOp06()
+        {
+            RoutePlan route = Route("story_guide_optional");
+            FakeGameState state = new FakeGameState();
+            state.Bools["visitedWhitePalace"] = true;
+            state.Bools["gotKingFragment"] = true;
+            state.Bools["gotQueenFragment"] = true;
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+            GoalEvaluation op06 = view.Schedule.Goals.Single(goal => goal.StepId == "op06_void_heart");
+
+            string text = StoryGuidePresentation.BuildDetailText(view, op06);
+
+            Assert.Contains("王族凭证", text);
+            Assert.Contains("护符栏装备", text);
+        }
+
+        [Fact]
+        public void SceneResolverRequiresVerifiedStatusAndValidGoalScene()
+        {
+            SceneResolutionContract contract = Route("story_guide").SceneResolutionContract!;
+
+            RouteStep verified = new RouteStep
+            {
+                Id = "t_verified",
+                TargetSceneStatus = "Verified",
+                GoalScene = "Room_Queen",
+                TargetScene = "Abyss_18"
+            };
+            SceneResolutionResult verifiedResult = SceneResolver.Resolve(verified, contract);
+            Assert.Equal(SceneResolutionDecision.PreciseNavigation, verifiedResult.Decision);
+            Assert.Equal("Room_Queen", verifiedResult.Scene);
+
+            RouteStep placeholder = new RouteStep
+            {
+                Id = "t_placeholder",
+                TargetSceneStatus = "Verified",
+                GoalScene = "Unverified_Placeholder",
+                TargetScene = "Abyss_18"
+            };
+            Assert.Equal(SceneResolutionDecision.DenyPrecise,
+                SceneResolver.Resolve(placeholder, contract).Decision);
+
+            RouteStep missingStatus = new RouteStep
+            {
+                Id = "t_missing_status",
+                TargetScene = "Abyss_18",
+                AppScene = "Abyss_18"
+            };
+            Assert.Equal(SceneResolutionDecision.DenyPrecise,
+                SceneResolver.Resolve(missingStatus, contract).Decision);
+
+            RouteStep unknownStatus = new RouteStep
+            {
+                Id = "t_unknown_status",
+                TargetSceneStatus = "Approved",
+                GoalScene = "Room_Queen"
+            };
+            Assert.Equal(SceneResolutionDecision.DenyPrecise,
+                SceneResolver.Resolve(unknownStatus, contract).Decision);
+
+            RouteStep unknownScene = new RouteStep
+            {
+                Id = "t_unknown_scene",
+                TargetSceneStatus = "Verified",
+                GoalScene = "Not_A_Real_Scene"
+            };
+            Assert.Equal(SceneResolutionDecision.DenyPrecise,
+                SceneResolver.Resolve(unknownScene, contract).Decision);
+
+            RouteStep placeholderStart = new RouteStep
+            {
+                Id = "t_placeholder_start",
+                TargetSceneStatus = "Unverified",
+                GoalScene = "Unverified_X",
+                NavigationStartScene = "Unverified_Start"
+            };
+            Assert.Equal(SceneResolutionDecision.DenyPrecise,
+                SceneResolver.Resolve(placeholderStart, contract).Decision);
         }
 
         private static IEnumerable<(RoutePlan Route, RouteStep Step)> AllSteps()
