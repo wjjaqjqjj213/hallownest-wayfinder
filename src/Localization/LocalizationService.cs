@@ -39,24 +39,49 @@ namespace HallownestWayfinder
 
         public static bool IsEnglish => _isEnglish;
 
+        // Test seams: production code always uses the defaults below.
+        internal static Func<bool?> GameLanguageIsPortuguese =
+            ReadGameLanguageIsPortuguese;
+        internal static Func<bool> SystemLanguageIsPortuguese =
+            ReadSystemLanguageIsPortuguese;
+
+        private static bool? ReadGameLanguageIsPortuguese()
+        {
+            try
+            {
+                // Hollow Knight 1.5.12620 (Modding API v78) moved the Language
+                // class out of Assembly-CSharp into TeamCherry.Localization.
+                return TeamCherry.Localization.Language.CurrentLanguage() ==
+                    TeamCherry.Localization.LanguageCode.PT;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static bool ReadSystemLanguageIsPortuguese() =>
+            Application.systemLanguage == SystemLanguage.Portuguese;
+
         private static bool DetectEnglish()
         {
             if (_language == 1) return false;
             if (_language == 2) return true;
 
+            bool? gameLanguageIsPortuguese = GameLanguageIsPortuguese();
+            if (gameLanguageIsPortuguese.HasValue)
+                return !gameLanguageIsPortuguese.Value;
+
             try
             {
-                // Hollow Knight 1.5.12620 (Modding API v78) moved the Language
-                // class out of Assembly-CSharp into TeamCherry.Localization.
-                return TeamCherry.Localization.Language.CurrentLanguage() !=
-                    TeamCherry.Localization.LanguageCode.PT;
+                // Fall back to the operating-system language below.
+                return !SystemLanguageIsPortuguese();
             }
             catch
             {
-                // Fall back to the operating-system language below.
+                // Never fail closed on a localized HUD.
+                return true;
             }
-
-            return Application.systemLanguage != SystemLanguage.Portuguese;
         }
 
         public static string Text(string key)

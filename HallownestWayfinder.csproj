@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="HallownestWayfinder.Tests" />
     <PackageReference Include="HKBuildUtils" Version="0.6.1" PrivateAssets="all" />
     <Compile Remove="tests\**\*.cs" />
     <EmbeddedResource Include="Assets\*.png" />

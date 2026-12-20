@@ -142,6 +142,12 @@ namespace HallownestWayfinder
         {
             if (_instance != null) return;
             _instance = this;
+            // The API only calls OnLoadGlobal when a saved settings file
+            // exists. Initialise localization from the default GlobalSettings
+            // here so the very first launch applies the same language rules as
+            // later launches (a later OnLoadGlobal still overrides with saved
+            // settings when present).
+            LocalizationService.SetLanguage(GlobalSettings.Language);
             _automaticAdvanceErrors.Clear();
 
             foreach (string error in RouteDataValidator.Validate(RouteCatalog.Routes))

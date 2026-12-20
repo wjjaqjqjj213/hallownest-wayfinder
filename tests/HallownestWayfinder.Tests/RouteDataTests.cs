@@ -623,6 +623,149 @@ namespace HallownestWayfinder.Tests
                 SceneResolver.Resolve(placeholderStart, contract).Decision);
         }
 
+        [Fact]
+        public void DefaultGlobalSettingsUseAutomaticLanguageAndSelectEnglish()
+        {
+            RouteGlobalSettings defaults = new RouteGlobalSettings();
+            Assert.Equal(0, defaults.Language);
+
+            WithLanguageProbes(
+                gameIsPortuguese: () => false,
+                systemIsPortuguese: () => true,
+                test: () =>
+                {
+                    LocalizationService.SetLanguage(defaults.Language);
+                    Assert.True(LocalizationService.IsEnglish);
+                    Assert.Equal("Language", LocalizationService.Text("language"));
+                });
+        }
+
+        [Fact]
+        public void AutomaticLanguageSelectsPortugueseOnlyForPortugueseGameLanguage()
+        {
+            bool gameIsPortuguese = true;
+            WithLanguageProbes(
+                gameIsPortuguese: () => gameIsPortuguese,
+                systemIsPortuguese: () => false,
+                test: () =>
+                {
+                    LocalizationService.SetLanguage(0);
+                    Assert.False(LocalizationService.IsEnglish);
+                    Assert.Equal("Idioma", LocalizationService.Text("language"));
+
+                    gameIsPortuguese = false;
+                    LocalizationService.SetLanguage(0);
+                    Assert.True(LocalizationService.IsEnglish);
+                    Assert.Equal("Language", LocalizationService.Text("language"));
+                });
+        }
+
+        [Fact]
+        public void AutomaticLanguageFallsBackToSystemLanguageWhenGameProbeUnavailable()
+        {
+            bool systemIsPortuguese = true;
+            WithLanguageProbes(
+                gameIsPortuguese: () => null,
+                systemIsPortuguese: () => systemIsPortuguese,
+                test: () =>
+                {
+                    LocalizationService.SetLanguage(0);
+                    Assert.False(LocalizationService.IsEnglish);
+                    Assert.Equal("Idioma", LocalizationService.Text("language"));
+
+                    systemIsPortuguese = false;
+                    LocalizationService.SetLanguage(0);
+                    Assert.True(LocalizationService.IsEnglish);
+                    Assert.Equal("Language", LocalizationService.Text("language"));
+                });
+        }
+
+        [Fact]
+        public void AutomaticLanguageFailsOpenToEnglishWhenSystemProbeThrows()
+        {
+            WithLanguageProbes(
+                gameIsPortuguese: () => null,
+                systemIsPortuguese: () => throw new InvalidOperationException("system probe"),
+                test: () =>
+                {
+                    LocalizationService.SetLanguage(0);
+                    Assert.True(LocalizationService.IsEnglish);
+                    Assert.Equal("Language", LocalizationService.Text("language"));
+                });
+        }
+
+        [Fact]
+        public void ManualLanguageSelectionOverridesAutomaticProbes()
+        {
+            WithLanguageProbes(
+                gameIsPortuguese: () => true,
+                systemIsPortuguese: () => true,
+                test: () =>
+                {
+                    LocalizationService.SetLanguage(2);
+                    Assert.True(LocalizationService.IsEnglish);
+                    Assert.Equal("Language", LocalizationService.Text("language"));
+
+                    LocalizationService.SetLanguage(1);
+                    Assert.False(LocalizationService.IsEnglish);
+                    Assert.Equal("Idioma", LocalizationService.Text("language"));
+                });
+        }
+
+        [Fact]
+        public void SwitchingLanguageUpdatesInterfaceTextImmediately()
+        {
+            WithLanguageProbes(
+                gameIsPortuguese: () => false,
+                systemIsPortuguese: () => false,
+                test: () =>
+                {
+                    LocalizationService.SetLanguage(1);
+                    Assert.Equal("Idioma", LocalizationService.Text("language"));
+                    LocalizationService.SetLanguage(2);
+                    Assert.Equal("Language", LocalizationService.Text("language"));
+                    LocalizationService.SetLanguage(0);
+                    Assert.Equal("Language", LocalizationService.Text("language"));
+                });
+        }
+
+        [Fact]
+        public void LanguageValuesAreClamped()
+        {
+            bool gameIsPortuguese = true;
+            WithLanguageProbes(
+                gameIsPortuguese: () => gameIsPortuguese,
+                systemIsPortuguese: () => true,
+                test: () =>
+                {
+                    LocalizationService.SetLanguage(99);
+                    Assert.True(LocalizationService.IsEnglish);
+                    LocalizationService.SetLanguage(-5);
+                    Assert.False(LocalizationService.IsEnglish);
+                });
+        }
+
+        private static void WithLanguageProbes(Func<bool?> gameIsPortuguese,
+            Func<bool> systemIsPortuguese, Action test)
+        {
+            Func<bool?> previousGame = LocalizationService.GameLanguageIsPortuguese;
+            Func<bool> previousSystem = LocalizationService.SystemLanguageIsPortuguese;
+            LocalizationService.GameLanguageIsPortuguese = gameIsPortuguese;
+            LocalizationService.SystemLanguageIsPortuguese = systemIsPortuguese;
+            try
+            {
+                test();
+            }
+            finally
+            {
+                LocalizationService.GameLanguageIsPortuguese = previousGame;
+                LocalizationService.SystemLanguageIsPortuguese = previousSystem;
+                // Restore the default automatic-language state for any test
+                // that runs after this one.
+                LocalizationService.SetLanguage(0);
+            }
+        }
+
         private static IEnumerable<(RoutePlan Route, RouteStep Step)> AllSteps()
         {
             return RouteCatalog.Routes.SelectMany(
