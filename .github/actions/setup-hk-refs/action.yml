@@ -93,6 +93,23 @@ runs:
           Remove-Item -LiteralPath $nativeSceneRepacker -Force
         }
 
+        # The vanilla archive ships netstandard 2.0.0.0 while the game
+        # assemblies and UnityEngine modules unify to netstandard 2.1.0.0;
+        # referencing both triggers MSB3277 (fatal under -warnaserror) and
+        # CS1705. Replace the archive copy with the game-compatible
+        # netstandard 2.1.0.0 runtime facade committed beside this action
+        # (SHA-256 checked).
+        $netStandardFacade = Join-Path $referencesDirectory "netstandard.dll"
+        if (Test-Path -LiteralPath $netStandardFacade) {
+          Remove-Item -LiteralPath $netStandardFacade -Force
+        }
+        $committedFacade = Join-Path $env:GITHUB_ACTION_PATH "netstandard\netstandard.dll"
+        $committedFacadeHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $committedFacade).Hash
+        if ($committedFacadeHash -ne "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5") {
+          throw "The committed netstandard facade checksum does not match."
+        }
+        Copy-Item -LiteralPath $committedFacade -Destination $netStandardFacade -Force
+
         if (-not (Test-Path -LiteralPath (Join-Path $referencesDirectory "Assembly-CSharp.dll"))) {
           throw "The combined references do not contain Assembly-CSharp.dll."
         }
