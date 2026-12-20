@@ -17,3 +17,7 @@ Thumbs.db
 # v78 build outputs (v77 artifacts remain under bin/ and are ignored there)
 bin-v78/
 publish-v78/
+
+# fixed v78 candidate outputs (D2 follow-up); kept separate from D2 publish-v78
+bin-v78-final/
+publish-v78-final/
