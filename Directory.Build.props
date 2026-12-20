@@ -24,7 +24,8 @@
   <Target Name="RequireGitSourceRootForDeterminism"
           BeforeTargets="CoreCompile"
           Condition="'$(DeterministicSourcePaths)' == 'true'">
-    <Error Condition="'@(SourceRoot)' == ''"
+    <Error Condition="'$(DeterministicSourcePaths)' == 'true' AND
+                  @(SourceRoot->AnyHaveMetadataValue('Identity','$(MSBuildProjectDirectory)\')) != 'true'"
            Text="DeterministicSourcePaths=true but no SourceRoot was derived: build from a git checkout (or set SourceRoot explicitly), otherwise absolute machine paths leak into the PDB (F-REL-1)." />
   </Target>
 </Project>
