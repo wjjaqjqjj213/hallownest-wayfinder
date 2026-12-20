@@ -66,6 +66,20 @@ Download `HallownestWayfinder.dll` or `HallownestWayfinder.zip` from the [latest
 2. Create a `HallownestWayfinder` folder inside `hollow_knight_Data/Managed/Mods`.
 3. Copy `HallownestWayfinder.dll` into that folder.
 
+This build targets the official Hollow Knight Modding API **v78 for game
+version 1.5.12620** (hk-modding/api release tag `1.5.12620-78`, archive
+`moddingapi.v78.windows.zip`, SHA-256
+`2215288bdff23f2cd5df4df1af81da09238c67bef4318ea61bc132523d19b4f0`).
+Older API releases are not supported.
+
+## Uninstalling
+
+1. Delete the `HallownestWayfinder` folder inside
+   `hollow_knight_Data/Managed/Mods`.
+2. To also remove the Modding API itself, use the same mod installer used
+   for step 1 of the installation, or restore the game files from a clean
+   copy. The mod ships no additional files outside its own `Mods` folder.
+
 ## Building from source
 
 Install the .NET 8 SDK, clone the repository and run:
