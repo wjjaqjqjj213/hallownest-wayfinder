@@ -772,6 +772,146 @@ namespace HallownestWayfinder.Tests
                 route => route.Steps.Select(step => (route, step)));
         }
 
+        [Fact]
+        public void OptionalReachableMismatchIsNotAvailableAndShowsBothDynamicHints()
+        {
+            RoutePlan route = Route("story_guide_optional");
+            FakeGameState state = new FakeGameState();
+            state.Bools["killedFalseKnight"] = true;
+            state.Bools["gotKingFragment"] = true;
+            state.Bools["gotQueenFragment"] = true;
+            state.Bools["visitedWhitePalace"] = true;
+            state.Bools["dreamNailUpgraded"] = true;
+            state.Bools["hasDoubleJump"] = true;
+            state.Bools["hasKingsBrand"] = false;
+            state.Bools["equippedCharm_36"] = false;
+            state.Bools["gotShadeCharm"] = false;
+
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+
+            GoalEvaluation op06 = view.ReachabilityMismatch.Single(
+                goal => goal.StepId == "op06_void_heart");
+            Assert.DoesNotContain(view.Available,
+                goal => goal.StepId == "op06_void_heart");
+            Assert.DoesNotContain(view.FocusCandidates,
+                goal => goal.StepId == "op06_void_heart");
+            Assert.DoesNotContain(view.Completed,
+                goal => goal.StepId == "op06_void_heart");
+
+            string focused = StoryGuidePresentation.BuildDetailText(view, op06);
+            Assert.Contains("王族凭证", focused);
+            Assert.Contains("护符栏装备", focused);
+            Assert.Contains("；", focused);
+            Assert.DoesNotContain(op06.StepId, focused);
+        }
+
+        [Fact]
+        public void DreamNailMovesGoalsToDeprioritizedWithoutLeavingAvailable()
+        {
+            RoutePlan route = Route("story_guide");
+            FakeGameState state = new FakeGameState();
+            state.Bools["hasDreamNail"] = true;
+
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+
+            GoalEvaluation soulMaster = view.Deprioritized.Single(
+                goal => goal.StepId == "sg06_soul_master");
+            Assert.Equal(GoalState.Deprioritized, soulMaster.State);
+            Assert.DoesNotContain(view.Available,
+                goal => goal.StepId == "sg06_soul_master");
+            Assert.All(view.FocusCandidates,
+                goal => Assert.Equal(GoalState.Available, goal.State));
+
+            string text = StoryGuidePresentation.BuildDetailText(view, view.Focus(0));
+            Assert.Contains("次要：", text);
+            RouteStep step = view.StepOf(soulMaster)!;
+            Assert.Contains(LocalizationService.StepTitle(step), text);
+        }
+
+        [Fact]
+        public void StoryGuideCompletesWithDreamersAndFinalBossButOptionalRouteStaysOpen()
+        {
+            RoutePlan route = Route("story_guide");
+            FakeGameState state = new FakeGameState();
+            state.VisitedScenes.Add("Crossroads_01");
+            state.Bools["hasDreamNail"] = true;
+            state.Bools["monomonDefeated"] = true;
+            state.Bools["hegemolDefeated"] = true;
+            state.Bools["lurienDefeated"] = true;
+            state.Bools["killedFinalBoss"] = true;
+
+            StoryGuideView view = StoryGuideView.Create(route,
+                GoalScheduler.Schedule(route, state));
+
+            Assert.True(view.IsComplete);
+            Assert.Empty(view.Available);
+            Assert.Empty(view.Blocked);
+            Assert.Empty(view.ReachabilityMismatch);
+            Assert.Empty(view.FocusCandidates);
+            Assert.Null(view.Focus(0));
+            Assert.Equal(6, view.CompletedCount);
+            Assert.NotEmpty(view.Deprioritized);
+
+            string text = StoryGuidePresentation.BuildDetailText(view, null);
+            Assert.DoesNotContain("同时可做", text);
+            Assert.DoesNotContain("受阻：", text);
+
+            RoutePlan optional = Route("story_guide_optional");
+            StoryGuideView optionalView = StoryGuideView.Create(optional,
+                GoalScheduler.Schedule(optional, state));
+            Assert.False(optionalView.IsComplete);
+        }
+
+        [Fact]
+        public void ProgressAndGlobalSettingsRoundTripThroughJson()
+        {
+            RouteProgress progress = new RouteProgress { DataVersion = 5, Visible = true };
+            progress.StepByRoute["completion_112"] = 37;
+            progress.StepByRoute["save_completion"] = 2;
+            progress.SaveCompletionDismissedStepIds.Add("crossroads_station");
+
+            string progressJson = Newtonsoft.Json.JsonConvert.SerializeObject(progress);
+            RouteProgress loadedProgress =
+                Newtonsoft.Json.JsonConvert.DeserializeObject<RouteProgress>(progressJson)!;
+
+            Assert.Equal(5, loadedProgress.DataVersion);
+            Assert.Equal(37, loadedProgress.StepByRoute["completion_112"]);
+            Assert.Equal(2, loadedProgress.StepByRoute["save_completion"]);
+            Assert.Single(loadedProgress.SaveCompletionDismissedStepIds);
+            Assert.Equal("crossroads_station",
+                loadedProgress.SaveCompletionDismissedStepIds[0]);
+            Assert.DoesNotContain("story_guide", loadedProgress.StepByRoute.Keys);
+            Assert.DoesNotContain("story_guide_optional", loadedProgress.StepByRoute.Keys);
+
+            RouteGlobalSettings settings = new RouteGlobalSettings
+            {
+                ActiveRoute = 4,
+                Language = 2,
+                UiSize = 0,
+                FreeNavigationEnabled = false
+            };
+            string settingsJson = Newtonsoft.Json.JsonConvert.SerializeObject(settings);
+            // Simulates customised key bindings persisted by the API, using the
+            // same numeric KeyCode values without naming UnityEngine types here.
+            string customBindings = settingsJson
+                .Replace("\"ToggleHudKey\":287", "\"ToggleHudKey\":296")
+                .Replace("\"PreviousStepKey\":288", "\"PreviousStepKey\":282")
+                .Replace("\"NextStepKey\":289", "\"NextStepKey\":283");
+            Assert.NotEqual(settingsJson, customBindings);
+
+            RouteGlobalSettings loadedSettings =
+                Newtonsoft.Json.JsonConvert.DeserializeObject<RouteGlobalSettings>(customBindings)!;
+
+            Assert.Equal(4, loadedSettings.ActiveRoute);
+            Assert.Equal(2, loadedSettings.Language);
+            Assert.Equal(0, loadedSettings.UiSize);
+            Assert.False(loadedSettings.FreeNavigationEnabled);
+            Assert.Equal(customBindings,
+                Newtonsoft.Json.JsonConvert.SerializeObject(loadedSettings));
+        }
+
         private static RoutePlan Route(string id) =>
             RouteCatalog.Routes.Single(route => route.Id == id);
 
