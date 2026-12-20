@@ -93,22 +93,28 @@ runs:
           Remove-Item -LiteralPath $nativeSceneRepacker -Force
         }
 
-        # The vanilla archive ships netstandard 2.0.0.0 while the game
-        # assemblies and UnityEngine modules unify to netstandard 2.1.0.0;
-        # referencing both triggers MSB3277 (fatal under -warnaserror) and
-        # CS1705. Replace the archive copy with the game-compatible
-        # netstandard 2.1.0.0 runtime facade committed beside this action
-        # (SHA-256 checked).
-        $netStandardFacade = Join-Path $referencesDirectory "netstandard.dll"
-        if (Test-Path -LiteralPath $netStandardFacade) {
-          Remove-Item -LiteralPath $netStandardFacade -Force
+        # The vanilla archive ships netstandard 2.0.0.0 and Newtonsoft.Json
+        # 11.0.0.0, while the v78 runtime unifies netstandard to 2.1.0.0 and
+        # expects Newtonsoft.Json 13.0.0.0. Those mismatches trigger MSB3277 /
+        # CS1705 (fatal under -warnaserror) and fail the compatibility tests.
+        # Replace the archive copies with the game-compatible facades
+        # committed beside this action (SHA-256 checked).
+        $facades = @{
+          "netstandard.dll" = "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5"
+          "Newtonsoft.Json.dll" = "a56146202232958f46bd6a28b5a7da166aea123ee0d646735a46e5c341dfbf1f"
         }
-        $committedFacade = Join-Path $env:GITHUB_ACTION_PATH "netstandard\netstandard.dll"
-        $committedFacadeHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $committedFacade).Hash
-        if ($committedFacadeHash -ne "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5") {
-          throw "The committed netstandard facade checksum does not match."
+        foreach ($facade in $facades.GetEnumerator()) {
+          $facadeTarget = Join-Path $referencesDirectory $facade.Key
+          $facadeSource = Join-Path $env:GITHUB_ACTION_PATH ("runtime-facades/" + $facade.Key)
+          $facadeSourceHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $facadeSource).Hash
+          if ($facadeSourceHash -ne $facade.Value) {
+            throw ("The committed facade checksum does not match: " + $facade.Key)
+          }
+          if (Test-Path -LiteralPath $facadeTarget) {
+            Remove-Item -LiteralPath $facadeTarget -Force
+          }
+          Copy-Item -LiteralPath $facadeSource -Destination $facadeTarget -Force
         }
-        Copy-Item -LiteralPath $committedFacade -Destination $netStandardFacade -Force
 
         if (-not (Test-Path -LiteralPath (Join-Path $referencesDirectory "Assembly-CSharp.dll"))) {
           throw "The combined references do not contain Assembly-CSharp.dll."
