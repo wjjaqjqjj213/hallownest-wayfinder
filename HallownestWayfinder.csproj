@@ -8,6 +8,13 @@
     <PdbFile>obj\$(Configuration)\net472\HallownestWayfinder.pdb</PdbFile>
   </PropertyGroup>
 
+  <!-- F-REL-1: fixed file timestamps so the HKBuildUtils ZIP embeds stable DOS
+       times instead of the build wall-clock (local time => timezone-independent). -->
+  <Target Name="NormalizeModArtifactTimestamps" BeforeTargets="PackOutputMod">
+    <Touch Files="$(TargetDir)$(TargetName).dll;$(TargetDir)$(TargetName).pdb"
+           Time="2020-01-01T00:00:00" />
+  </Target>
+
   <ItemGroup>
     <InternalsVisibleTo Include="HallownestWayfinder.Tests" />
     <PackageReference Include="HKBuildUtils" Version="0.6.1" PrivateAssets="all" />

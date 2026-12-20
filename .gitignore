@@ -25,3 +25,5 @@ publish-v78-final/
 # final release outputs
 bin-v78-release/
 publish-v78-release/
+bin-v78-deterministic/
+publish-v78-deterministic/
