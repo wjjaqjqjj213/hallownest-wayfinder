@@ -46,7 +46,10 @@ namespace HallownestWayfinder
 
             try
             {
-                return Language.Language.CurrentLanguage() != Language.LanguageCode.PT;
+                // Hollow Knight 1.5.12620 (Modding API v78) moved the Language
+                // class out of Assembly-CSharp into TeamCherry.Localization.
+                return TeamCherry.Localization.Language.CurrentLanguage() !=
+                    TeamCherry.Localization.LanguageCode.PT;
             }
             catch
             {

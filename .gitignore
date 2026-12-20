@@ -13,3 +13,7 @@ TestResults/
 asset-sources/
 Thumbs.db
 .DS_Store
+
+# v78 build outputs (v77 artifacts remain under bin/ and are ignored there)
+bin-v78/
+publish-v78/

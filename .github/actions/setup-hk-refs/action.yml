@@ -5,15 +5,15 @@ inputs:
   api-tag:
     description: Official hk-modding/api release tag.
     required: false
-    default: 1.5.78.11833-77
+    default: 1.5.12620-78
   asset-name:
     description: Windows Modding API archive name.
     required: false
-    default: moddingapi.v77.windows.zip
+    default: moddingapi.v78.windows.zip
   api-sha256:
     description: Published SHA-256 checksum of the Modding API archive.
     required: false
-    default: bc9f0db3d0916b05cd5a2420bb602fb1b239ce3ff6c289fd84bffb682fb8f1d6
+    default: 2215288bdff23f2cd5df4df1af81da09238c67bef4318ea61bc132523d19b4f0
   vanilla-url:
     description: Full vanilla reference archive used by HKBuildUtils 0.6.1.
     required: false
