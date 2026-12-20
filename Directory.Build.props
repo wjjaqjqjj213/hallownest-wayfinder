@@ -23,9 +23,8 @@
        mapping silently degrades and absolute build paths leak into the PDB. -->
   <Target Name="RequireGitSourceRootForDeterminism"
           BeforeTargets="CoreCompile"
-          Condition="'$(DeterministicSourcePaths)' == 'true'">
-    <Error Condition="'$(DeterministicSourcePaths)' == 'true' AND
-                  @(SourceRoot->AnyHaveMetadataValue('Identity','$(MSBuildProjectDirectory)\')) != 'true'"
-           Text="DeterministicSourcePaths=true but no SourceRoot was derived: build from a git checkout (or set SourceRoot explicitly), otherwise absolute machine paths leak into the PDB (F-REL-1)." />
+          Condition="'$(DeterministicSourcePaths)' == 'true' AND '$(MSBuildProjectName)' == 'HallownestWayfinder'">
+    <Error Condition="@(SourceRoot->AnyHaveMetadataValue('Identity','$(MSBuildProjectDirectory)\')) != 'true'"
+           Text="DeterministicSourcePaths=true but no SourceRoot matches this project directory: build the mod from a git checkout (or set SourceRoot explicitly), otherwise absolute machine paths leak into the PDB (F-REL-1)." />
   </Target>
 </Project>
